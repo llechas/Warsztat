@@ -1025,6 +1025,9 @@
             <li><code>foto_honda_civic.jpg</code> &mdash; File:2009 Honda Civic DX-G Sedan in Tango Red Pearl, front left, 2020-10-13.jpg (<strong>CC BY-SA 4.0</strong>)</li>
             <li><code>foto_fiat_ducato.jpg</code> &mdash; File:2008 Fiat Ducato 33 120 Multijet MWB 2.3 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
             <li><code>foto_renault_trafic.jpg</code> &mdash; File:2014 Renault Trafic L2 H1 - Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_vw_sharan2.jpg</code> &mdash; File:Volkswagen Sharan II front Poznan 2011.jpg (autor: Pežot, <strong>CC0</strong>)</li>
+            <li><code>foto_citroen_c1.jpg</code> &mdash; File:2017 Citroen C1 front (blue) 1.jpg (autor: Steinfeld-feld, <strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_citroen_berlingo3.jpg</code> &mdash; File:Citroën Berlingo III IMG 9227.jpg (autor: Alexander-93, <strong>CC BY-SA 4.0</strong>)</li>
         </ul>
       </details>
 
@@ -13360,6 +13363,9 @@ function getAimBrandPhoto(brand, item) {
   if (b === 'Honda' && /Civic/i.test(m)) return { src: 'img/foto_honda_civic.jpg', label: 'Honda Civic — zębatka PH2 / 8 mm' };
   if (/Ducato|Boxer|Jumper|Movano C/i.test(m)) return { src: 'img/foto_fiat_ducato.jpg', label: 'Ducato / Boxer / Jumper (bliźniaki) — Imbus 6 mm' };
   if (/Trafic|Vivaro B|Talento|NV300/i.test(m)) return { src: 'img/foto_renault_trafic.jpg', label: 'Trafic III / Vivaro B (bliźniaki) — Imbus 6 mm' };
+  if (/Sharan|Alhambra/i.test(m)) return { src: 'img/foto_vw_sharan2.jpg', label: 'VW Sharan II / Seat Alhambra II (bliźniaki) — Imbus 6 mm' };
+  if (/\bC1\b|Peugeot 108|Aygo/i.test(m)) return { src: 'img/foto_citroen_c1.jpg', label: 'Citroen C1 / Peugeot 108 / Toyota Aygo (bliźniaki) — Imbus 6 mm' };
+  if (/Berlingo|Rifter|Combo|ProAce City/i.test(m)) return { src: 'img/foto_citroen_berlingo3.jpg', label: 'Berlingo III / Rifter / Combo / ProAce City (bliźniaki) — Imbus 6 mm' };
   return null;
 }
 

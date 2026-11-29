@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bejauto-oczy-v25';
+const CACHE_NAME = 'bejauto-oczy-v26';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -63,6 +63,9 @@ const PRECACHE_URLS = [
   './img/foto_peugeot_308.jpg',
   './img/foto_peugeot_508.jpg',
   './img/foto_renault_trafic.jpg',
+  './img/foto_vw_sharan2.jpg',
+  './img/foto_citroen_c1.jpg',
+  './img/foto_citroen_berlingo3.jpg',
   './img/foto_seat_leon3.jpg',
   './img/foto_skoda_kodiaq.jpg',
   './img/foto_skoda_superb3.jpg',

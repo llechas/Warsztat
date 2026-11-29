@@ -1,0 +1,14 @@
+{
+  "active": true,
+  "validUntil": "2026-12-31",
+  "requireCode": false,
+  "notice": "Wersja rozwojowa Pomocnik by AutoOczy aktywna do 31.12.2026.",
+  "codes": [
+    {
+      "label": "Kod miesięczny Styczeń 2027",
+      "sha256": "ec922d86a84fa14d0f3ff8f9914000323d1ef9bcdc1cedc459ad9c06788c5e0b",
+      "validUntil": "2027-01-31",
+      "active": true
+    }
+  ]
+}

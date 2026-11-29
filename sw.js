@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bejauto-oczy-v22';
+const CACHE_NAME = 'bejauto-oczy-v23';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -62,6 +62,10 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  if (event.request.url.includes('status.json')) {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    return;
+  }
   event.respondWith(
     fetch(event.request)
       .then(response => {

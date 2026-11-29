@@ -693,7 +693,7 @@
     <div class="brand">
       <div class="brand-icon">B</div>
       <div>
-        <h1>Pomocnik by AutoOczy <span style="font-size:11.5px; font-weight:700; color:#fbbf24;">(rozwojowa v24)</span></h1>
+        <h1>Pomocnik by AutoOczy <span style="font-size:11.5px; font-weight:700; color:#fbbf24;">(rozwojowa v25)</span></h1>
     <button type="button" onclick="forceUpdatePwaApp()" style="margin-top:6px; width:100%; padding:5px 8px; border-radius:6px; background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.45); color:#bae6fd; font-size:11.5px; font-weight:700; cursor:pointer;">&#8635; Aktualizuj aplikację (wyczyść cache)</button>
         <span>Osobowe &bull; Ciężarowe &bull; 12V/24V</span>
         <div id="appValidityBadge" style="font-size:10.5px; color:#86efac; margin-top:2px;">Ważność wersji: do 2026-12-31</div>
@@ -713,7 +713,7 @@
 
       <div id="techNavList">
         <div class="nav-group-label" style="color:#38bdf8; border-top:1px solid rgba(56,189,248,0.22); padding-top:8px; margin-top:6px;">1. Praca przy aucie</div>
-        <button class="nav-btn" data-view="demontaz" onclick="openView('demontaz')">&#128297; Demontaż z Pojazdu (140+ modeli)</button>
+        <button class="nav-btn" data-view="demontaz" onclick="openView('demontaz')">&#128297; Demontaż z Pojazdu (155+ modeli)</button>
         <button class="nav-btn" data-view="prawo" onclick="openView('prawo')">&#9878; Ustawianie Świateł, Śruby &amp; ThinkCar</button>
         <button class="nav-btn" data-view="usterki" onclick="openView('usterki')">&#9888; Najczęstsze Usterki (Objaw &rarr; Naprawa)</button>
 
@@ -981,6 +981,52 @@
           <button class="btn secondary" onclick="openView('narzedzia')">&#129520; Lista niezbędnych narzędzi warsztatowych</button>
         </div>
       </div>
+
+      <details id="wikiAttributionCard" style="margin-top:12px; padding:10px 14px; border:1px solid rgba(56,189,248,0.35); border-radius:10px; background:rgba(15,23,42,0.72); font-size:12px; color:var(--muted);">
+        <summary style="cursor:pointer; font-weight:700; color:#93c5fd;">&#128247; Licencje i źródła zdjęć pojazdów (Wikimedia Commons CC / CC0 &mdash; 39 zdjęć)</summary>
+        <p style="margin:8px 0 6px 0; line-height:1.45;">Zdjęcia przodów pojazdów oznaczone jako Wikimedia Commons pochodzą z otwartego repozytorium <strong>Wikimedia Commons</strong> i są udostępniane na wolnych licencjach Creative Commons (CC BY / CC BY-SA / CC0) z pełnym poszanowaniem autorstwa:</p>
+        <ul style="margin:6px 0 4px 18px; line-height:1.5; max-height:240px; overflow-y:auto;">
+            <li><code>foto_audi_a4_b8.jpg</code> &mdash; File:Audi A4 B8 Avant front 20080811.jpg (<strong>Attribution</strong>)</li>
+            <li><code>foto_audi_a6_c7.jpg</code> &mdash; File:2017 Audi A6 Allroad Sport TDi Quattro 3.0 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_audi_a6_c8.jpg</code> &mdash; File:2019 FAW-Audi A6 L (front).jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_audi_q7_4m.jpg</code> &mdash; File:2018 Audi Q7 3.0 TDI front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_vw_passat_b8.jpg</code> &mdash; File:2020 Volkswagen Passat Business 140TSI front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_vw_passat_b7.jpg</code> &mdash; File:2013 Volkswagen Passat Alltrack TDi BMT 4MOTION 2.0 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_vw_tiguan.jpg</code> &mdash; File:2018 Volkswagen Tiguan S 4Motion (US), front left.jpg (<strong>CC BY-SA 3.0</strong>)</li>
+            <li><code>foto_vw_touareg.jpg</code> &mdash; File:2017 Volkswagen Touareg R-Line front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_bmw_f30.jpg</code> &mdash; File:2016 BMW 320i (F30 LCI Indonesia) looking from front.jpg (<strong>CC BY 4.0</strong>)</li>
+            <li><code>foto_bmw_x5.jpg</code> &mdash; File:2019 BMW X5 M50d 3.0 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_bmw_f20.jpg</code> &mdash; File:BMW 116i (F20) front.JPG (<strong>CC0</strong>)</li>
+            <li><code>foto_mb_w205.jpg</code> &mdash; File:2016 Mercedes-Benz C-Class C220d SE Executive (W205) - 2.2 (170PS) diesel automatic - 2025-05-05, front right.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_mb_w204.jpg</code> &mdash; File:Mercedes-Benz C250 AVANTGARDE (W204) front.JPG (<strong>CC BY-SA 3.0</strong>)</li>
+            <li><code>foto_skoda_superb3.jpg</code> &mdash; File:2022 Škoda Superb SE L 2.0 TDI (Front).jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_toyota_rav4.jpg</code> &mdash; File:2021 Toyota RAV4 XLE AWD, front right, 05-24-2026.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_audi_a6_c6.jpg</code> &mdash; File:Audi A6 C6 Avant Facelift front-1.JPG (<strong>CC BY-SA 3.0</strong>)</li>
+            <li><code>foto_audi_a3_8v.jpg</code> &mdash; File:Audi A3 8V Ambition design selection capriorange 2.0 TDI Gletscherweiß Front.JPG (<strong>CC BY 3.0</strong>)</li>
+            <li><code>foto_peugeot_3008.jpg</code> &mdash; File:2016 Peugeot 3008 (P84E) looking from front.jpg (<strong>CC BY 4.0</strong>)</li>
+            <li><code>foto_peugeot_308.jpg</code> &mdash; File:2012 Peugeot 308 Active CC E-HDi 1.6 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_seat_leon3.jpg</code> &mdash; File:2020 SEAT Leon FR TSi Evo 1.5 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_tesla_model3.jpg</code> &mdash; File:2019 Tesla Model 3 Long Range Dual Motor in Red Multi-Coat, front left, 2021-05-30.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_bmw_x3.jpg</code> &mdash; File:2018 BMW X3 xDrive30d M Sport Automatic 3.0 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_audi_a5.jpg</code> &mdash; File:2009 black Audi A5 front.JPG (<strong>CC BY-SA 3.0</strong>)</li>
+            <li><code>foto_audi_a7.jpg</code> &mdash; File:2018 Audi A7 S Line 50 TDi Quattro 3.0 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_bmw_x1.jpg</code> &mdash; File:2018 BMW X1 sDrive18i xLine 1.5 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_bmw_seria4.jpg</code> &mdash; File:2015-bmw-4-series-gran-coupe-front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_mb_gle.jpg</code> &mdash; File:2015 Mercedes-Benz GLE 250D 4Matic AMG Line 2.1 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_mb_gklasa.jpg</code> &mdash; File:2025 Mercedes-Benz G 63 AMG front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_skoda_kodiaq.jpg</code> &mdash; File:2018 Skoda Kodiaq Scout TDi SCR 4X4 2.0 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_ford_mondeo3.jpg</code> &mdash; File:2001 Ford Mondeo LX 1.8 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_ford_kuga.jpg</code> &mdash; File:2017 Ford Kuga Mk2 facelift front EU specification (white) 1.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_peugeot_208.jpg</code> &mdash; File:2014 Peugeot 208 Active HDi 1.4 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_peugeot_508.jpg</code> &mdash; File:2012 Peugeot 508 Allure SW HDi 2.0 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_citroen_c4.jpg</code> &mdash; File:2015 Citroën C4 Cactus in Sport Red, front left, 06-05-2025.jpg (<strong>CC0</strong>)</li>
+            <li><code>foto_dacia_duster.jpg</code> &mdash; File:2021 Dacia Duster (facelift)- front angle view.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_nissan_qashqai.jpg</code> &mdash; File:2008-2010 Nissan Qashqai+2 front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_honda_civic.jpg</code> &mdash; File:2009 Honda Civic DX-G Sedan in Tango Red Pearl, front left, 2020-10-13.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_fiat_ducato.jpg</code> &mdash; File:2008 Fiat Ducato 33 120 Multijet MWB 2.3 Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+            <li><code>foto_renault_trafic.jpg</code> &mdash; File:2014 Renault Trafic L2 H1 - Front.jpg (<strong>CC BY-SA 4.0</strong>)</li>
+        </ul>
+      </details>
 
       <div style="margin-top:12px; padding:12px 14px; border:1px solid var(--border); border-radius:10px; background:rgba(15,23,42,0.65); font-size:12px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
         <span><strong style="color:#93c5fd;">&copy; 2026 Luis</strong> &ndash; Wszelkie prawa zastrzeżone. Pomocnik warsztatowy, baza danych, schematy i grafiki stanowią własność intelektualną chronioną prawem autorskim.</span>
@@ -8124,6 +8170,8 @@ const removalDatabase = {
     },
     {
       name: 'Audi A5 (8T / F5) – Demontaż (Coupe / Sportback)',
+      img: 'img/foto_audi_a5.jpg',
+      imgCap: 'Audi A5 8T — przód (fot. Wikimedia Commons CC)',
       bumper: 'WYMAGANE zdjęcie lub opuszczenie przedniego zderzaka.',
       tools: 'Torx T20, T25, T30 (przedłużka 250 mm), nasadka 10 mm, łyżki do spinek.',
       svgType: 'q5_bumper_drop',
@@ -8174,6 +8222,8 @@ const removalDatabase = {
     },
     {
       name: 'Audi A7 (4G8 / 4K8) – Demontaż (Sportback Matrix / Laser)',
+      img: 'img/foto_audi_a7.jpg',
+      imgCap: 'Audi A7 4K8 — przód (fot. Wikimedia Commons CC)',
       bumper: 'WYMAGANE zdjęcie przedniego zderzaka (niskie ślizgi boczne + wiązki ACC / Night Vision).',
       tools: 'Torx T20, T25, T30 (przedłużka 250 mm), nasadka 10 mm, taśma malarska.',
       svgType: 'q5_bumper_drop',
@@ -8360,6 +8410,8 @@ const removalDatabase = {
     },
     {
       name: 'BMW Seria 4 (F32 / F36 / G22) – Demontaż lampy',
+      img: 'img/foto_bmw_seria4.jpg',
+      imgCap: 'BMW Seria 4 F36 Gran Coupe — przód (fot. Wikimedia Commons CC)',
       bumper: 'WYMAGANE zdjęcie lub opuszczenie przedniego zderzaka.',
       tools: 'Nasadka 8 mm, 10 mm, Torx T25, T30 (przedłużka!), łyżki do spinek.',
       svgType: 'q5_bumper_drop',
@@ -8393,6 +8445,8 @@ const removalDatabase = {
     },
     {
       name: 'BMW X1 (E84 / F48 / U11) – Demontaż SUV',
+      img: 'img/foto_bmw_x1.jpg',
+      imgCap: 'BMW X1 F48 — przód (fot. Wikimedia Commons CC)',
       bumper: 'WYMAGANE zdjęcie lub opuszczenie zderzaka (plastikowe spinki/nity łuku nadkola!).',
       tools: 'Nasadka 8 mm, 10 mm, Torx T25, T30, łyżki do spinek.',
       svgType: 'q5_bumper_drop',
@@ -8527,6 +8581,8 @@ const removalDatabase = {
     },
     {
       name: 'Mercedes ML / GLE (W164 / W166 / W167) & GLC (X253 / X254) – Demontaż SUV',
+      img: 'img/foto_mb_gle.jpg',
+      imgCap: 'Mercedes-Benz GLE W166 — przód (fot. Wikimedia Commons CC)',
       bumper: 'WYMAGANE zdjęcie lub mocne opuszczenie zderzaka.',
       tools: 'Nasadka 8 mm, 10 mm, Torx T25 / T30 (przedłużka 250 mm).',
       svgType: 'q5_bumper_drop',
@@ -8538,6 +8594,8 @@ const removalDatabase = {
     },
     {
       name: 'Mercedes G-Klasa W463 – Szybki demontaż BEZ zderzaka (ramki 2 śruby!)',
+      img: 'img/foto_mb_gklasa.jpg',
+      imgCap: 'Mercedes-Benz G-Klasa W463/W465 — przód (fot. Wikimedia Commons CC)',
       bumper: 'NIE TRZEBA zdejmować zderzaka! Okrągłe ramki na 2 śrubach od przodu.',
       tools: 'Śrubokręt krzyżakowy PH2 / Torx T20.',
       svgType: 'top_bolts_no_bumper',
@@ -8606,6 +8664,8 @@ const removalDatabase = {
     },
     {
       name: 'Skoda Kodiaq & Karoq / Kamiq – Demontaż SUV (dzielone lampy!)',
+      img: 'img/foto_skoda_kodiaq.jpg',
+      imgCap: 'Skoda Kodiaq — dzielony przód (fot. Wikimedia Commons CC)',
       bumper: 'WYMAGANE zdjęcie/opuszczenie zderzaka (w Kodiaq/Kamiq uwaga na plastikowe sierpy nadkoli i dolne lampy w zderzaku!).',
       tools: 'Torx T20, T25, T30, nasadka 10 mm, łyżki do spinek.',
       svgType: 'q5_bumper_drop',
@@ -8730,6 +8790,8 @@ const removalDatabase = {
     },
     {
       name: 'Ford Mondeo Mk3 / Mk4 (2000–2014) – Szybko BEZ zderzaka!',
+      img: 'img/foto_ford_mondeo3.jpg',
+      imgCap: 'Ford Mondeo Mk3 — przód (fot. Wikimedia Commons CC)',
       bumper: 'NIE TRZEBA zdejmować zderzaka! (Mk3: metalowe pręty blokujące; Mk4: 2 górne śruby T30!).',
       tools: 'Torx T30 (Mk4) lub gołe ręce / płaski śrubokręt (Mk3 pręty).',
       svgType: 'top_bolts_no_bumper',
@@ -8751,6 +8813,8 @@ const removalDatabase = {
     },
     {
       name: 'Ford Kuga (II / III) & Edge – Demontaż SUV',
+      img: 'img/foto_ford_kuga.jpg',
+      imgCap: 'Ford Kuga II lift — przód (fot. Wikimedia Commons CC)',
       bumper: 'Kuga II: często wychodzi po 2 górnych śrubach jak Focus Mk3! | Kuga III / Edge: wymagane odchylenie/zdjęcie zderzaka.',
       tools: 'Torx T25, T30, nasadka 7 mm, 8 mm, 10 mm.',
       svgType: 'q5_bumper_drop',
@@ -8851,6 +8915,8 @@ const removalDatabase = {
     },
     {
       name: 'Renault Trafic III, Master III/IV & Kangoo II/III (Dostawcze)',
+      img: 'img/foto_renault_trafic.jpg',
+      imgCap: 'Renault Trafic III (bliźniak: Opel Vivaro B / Fiat Talento / Nissan NV300, fot. Wikimedia Commons CC)',
       bumper: 'WYMAGANE odchylenie górnego narożnika zderzaka lub grilla (w Kangoo II/III zdjęcie zderzaka).',
       tools: 'Nasadka 10 mm / 13 mm, Torx T20 / T30 / T40, wyjmaki do spinek.',
       svgType: 'top_bolts',
@@ -8864,6 +8930,8 @@ const removalDatabase = {
   'Peugeot': [
     {
       name: 'Peugeot 208 (I / II) & 2008 – Demontaż (kruche zaczepy błotnika PSA!)',
+      img: 'img/foto_peugeot_208.jpg',
+      imgCap: 'Peugeot 208 — przód (fot. Wikimedia Commons CC)',
       bumper: 'WYMAGANE zdjęcie lub odchylenie przedniego zderzaka.',
       tools: 'Nasadka 10 mm, Torx T20 / T25 / T30, ściągacz do kołków PSA 8565.53.',
       svgType: 'q5_bumper_drop',
@@ -8900,7 +8968,23 @@ const removalDatabase = {
       ]
     },
     {
+      name: 'Peugeot Boxer (X250 / X290) – Szybki demontaż BEZ zrzucania zderzaka! (Bliźniak: Ducato / Jumper / Movano C)',
+      img: 'img/foto_fiat_ducato.jpg',
+      imgCap: 'Peugeot Boxer / Fiat Ducato / Citroen Jumper (X250/X290 — bliźniaki, fot. Wikimedia Commons CC)',
+      bumper: 'NIE TRZEBA zderzaka! (Wystarczy zdjąć 2 małe listewki maskujące pod lampą — identycznie jak w Ducato i Jumperze)',
+      tools: 'Torx T25, Torx T30, Nasadka 10 mm, Klin plastikowy do listewek',
+      svgType: 'top_bolts',
+      steps: [
+        'Bliźniak konstrukcyjny Fiata Ducato, Citroena Jumpera i Opla Movano C — procedura i punkty mocowania są w 100% identyczne.',
+        'Wykręć 2 śruby T25 listwy narożnej pod lampą i wysuń listwę z zatrzasków do przodu.',
+        'Odkręć 2 główne śruby 10 mm/T30 mocujące reflektor (górną przy błotniku i dolną za zdjętą listwą).',
+        'Wysuń lampę prosto do przodu, odepnij wtyczkę główną i sprawdź pin masy (często wypalony w busach!).'
+      ]
+    },
+    {
       name: 'Peugeot 508 (I / II) & Partner / Rifter – Demontaż',
+      img: 'img/foto_peugeot_508.jpg',
+      imgCap: 'Peugeot 508 — przód (fot. Wikimedia Commons CC)',
       bumper: 'WYMAGANE zdjęcie lub opuszczenie zderzaka (w 508 II wypnij wtyki pionowych kłów DRL w zderzaku!).',
       tools: 'Nasadka 10 mm, Torx T20 / T25 / T30, ściągacz do kołków PSA.',
       svgType: 'q5_bumper_drop',
@@ -8925,6 +9009,8 @@ const removalDatabase = {
     },
     {
       name: 'Citroen C4 (II / Cactus / III) & C4 Picasso / SpaceTourer – Demontaż',
+      img: 'img/foto_citroen_c4.jpg',
+      imgCap: 'Citroen C4 Cactus — przód (fot. Wikimedia Commons CC0)',
       bumper: 'WYMAGANE zdjęcie lub opuszczenie zderzaka.',
       tools: 'Nasadka 10 mm, Torx T20 / T25 / T30, wyjmaki do spinek PSA.',
       svgType: 'q5_bumper_drop',
@@ -8947,6 +9033,8 @@ const removalDatabase = {
     },
     {
       name: 'Citroen Berlingo II / III & Jumper – Demontaż (Dostawcze)',
+      img: 'img/foto_fiat_ducato.jpg',
+      imgCap: 'Citroen Jumper / Fiat Ducato / Peugeot Boxer (X250/X290 — bliźniaki, fot. Wikimedia Commons CC)',
       bumper: 'Jumper (X250/X290): BEZ zrzucania zderzaka (wystarczy zdjęcie górnej listwy i 2 śruby)! | Berlingo II/III: odchylenie zderzaka.',
       tools: 'Torx T20, T25, T30, nasadka 10 mm, łyżki do spinek.',
       svgType: 'q5_bumper_drop',
@@ -8959,6 +9047,8 @@ const removalDatabase = {
   'Dacia': [
     {
       name: 'Dacia Duster I / II (2010–2023) – Demontaż',
+      img: 'img/foto_dacia_duster.jpg',
+      imgCap: 'Dacia Duster II lift — przód (fot. Wikimedia Commons CC)',
       bumper: 'WYMAGANE odchylenie/zdjęcie grilla oraz przedniego zderzaka.',
       tools: 'Nasadka 10 mm, Torx T20 / T30, łyżki do spinek 7703077469.',
       svgType: 'q5_bumper_drop',
@@ -9060,6 +9150,20 @@ const removalDatabase = {
       ]
     },
     {
+      name: 'Opel Vivaro B (X82, 2014–2019) – Demontaż (Bliźniak: Renault Trafic III / Fiat Talento / Nissan NV300)',
+      img: 'img/foto_renault_trafic.jpg',
+      imgCap: 'Opel Vivaro B / Renault Trafic III / Fiat Talento / Nissan NV300 (bliźniaki, fot. Wikimedia Commons CC)',
+      bumper: 'CZĘŚCIOWE ODCHYLENIE rogu zderzaka (identycznie jak w bliźniaczym Renault Trafic III)',
+      tools: 'Torx T20, Torx T30, Nasadka 10 mm, Klin do spinek pasa',
+      svgType: 'bumper_drop',
+      steps: [
+        'Bliźniak konstrukcyjny Renault Trafic III, Fiata Talento oraz Nissana NV300 — układ śrub lampy jest identyczny.',
+        'Odkręć śruby T20 w nadkolu i spinki górnego pasa, aby odchylić róg zderzaka w dół.',
+        'Wykręć górne i dolne śruby mocujące reflektor (10 mm / T30) odsłonięte po odchyleniu narożnika.',
+        'Wysuń reflektor do przodu i wypnij wiązkę (sprawdź stan gniazda H4/DRL pod kątem przegrzania).'
+      ]
+    },
+    {
       name: 'Opel Zafira B / C & Grandland / Crossland – Demontaż',
       bumper: 'WYMAGANE zdjęcie lub odchylenie przedniego zderzaka.',
       tools: 'Nasadka 7 mm, 10 mm, Torx T20 / T25, wyjmaki do spinek.',
@@ -9074,6 +9178,8 @@ const removalDatabase = {
   'Nissan': [
     {
       name: 'Nissan Qashqai (J10 / J11 / J12) – Demontaż (zderzak + spinki 01553)',
+      img: 'img/foto_nissan_qashqai.jpg',
+      imgCap: 'Nissan Qashqai J10 — przód (fot. Wikimedia Commons CC)',
       bumper: 'WYMAGANE opuszczenie lub zdjęcie przedniego zderzaka (dolna i boczna śruba pod zderzakiem!).',
       tools: 'Nasadka 10 mm, Torx T20 / T25, śrubokręt PH2 / wyjmaki do japońskich kołków 01553.',
       svgType: 'q5_bumper_drop',
@@ -9248,6 +9354,8 @@ const removalDatabase = {
   'Honda': [
     {
       name: 'Honda Civic VIII (UFO), IX & X / XI – Demontaż',
+      img: 'img/foto_honda_civic.jpg',
+      imgCap: 'Honda Civic VIII — przód (fot. Wikimedia Commons CC)',
       bumper: 'WYMAGANE zdjęcie lub opuszczenie zderzaka (spinki Honda 91505-TM8 + ciasny ślizg pod lampą w Civic X!).',
       tools: 'Nasadka 10 mm, PH2, wyjmaki do spinek 91505.',
       svgType: 'q5_bumper_drop',
@@ -9558,7 +9666,9 @@ const removalDatabase = {
   ],
   'Fiat': [
     {
-      name: 'Fiat Ducato (X250 / X290) – Szybki demontaż BEZ zrzucania zderzaka!',
+      name: 'Fiat Ducato (X250 / X290) – Szybki demontaż BEZ zrzucania zderzaka! (Bliźniak: Boxer / Jumper)',
+      img: 'img/foto_fiat_ducato.jpg',
+      imgCap: 'Fiat Ducato (X250/X290) — konstrukcja bliźniacza: Peugeot Boxer / Citroen Jumper / Opel Movano C (Wikimedia Commons CC)',
       bumper: 'NIE TRZEBA zdejmować zderzaka! Wystarczy zdjęcie małej plastikowej listwy/osłony pod lampą.',
       tools: 'Torx T25 / T30, nasadka 10 mm, płaski śrubokręt.',
       svgType: 'top_bolts_no_bumper',
@@ -9568,14 +9678,36 @@ const removalDatabase = {
       ]
     },
     {
-      name: 'Fiat 500 / 500X, Tipo & Bravo II – Demontaż ze zderzakiem',
-      bumper: 'WYMAGANE zdjęcie lub mocne odchylenie przedniego zderzaka.',
+      name: 'Fiat 500 & 500X / 500L – Demontaż ze zderzakiem',
+      bumper: 'WYMAGANE zdjęcie lub mocne odchylenie przedniego zderzaka (lampy dzielone — oddzielny kierunek/DRL w zderzaku!).',
       tools: 'Nasadka 10 mm, Torx T25 / T30, wyjmaki do spinek.',
       svgType: 'q5_bumper_drop',
       steps: [
         '<strong>1. Nadkola i spód zderzaka (T25 / 10 mm):</strong> Wykręć wkręty nadkoli, dolne śruby osłony oraz ukrytą śrubę <strong>10 mm</strong> na styku zderzak–błotnik.',
-        '<strong>2. Góra grilla i opuszczenie:</strong> Odkręć śruby T30 nad atrapą, wypnij boki zderzaka (odłącz halogeny/DRL).',
-        '<strong>3. 3 śruby lampy (10 mm):</strong> Odkręć górne i boczną dolną śrubę reflektora i wypnij kostkę.'
+        '<strong>2. Góra grilla i opuszczenie:</strong> Odkręć śruby T30 nad pasem, wypnij boki zderzaka (odłącz dolne lampy DRL/kierunki w zderzaku!).',
+        '<strong>3. 3 śruby lampy głównej (10 mm):</strong> Odkręć górne i dolno-boczną śrubę reflektora oraz wypnij kostkę.'
+      ]
+    },
+    {
+      name: 'Fiat Tipo (356, 2015+) – Demontaż lampy (Halogen / Full LED)',
+      bumper: 'WYMAGANE zdjęcie lub odchylenie przedniego zderzaka (dolne ucho lampy pod krawędzią zderzaka).',
+      tools: 'Nasadka 10 mm, Torx T25 / T30, wyjmaki do spinek.',
+      svgType: 'q5_bumper_drop',
+      steps: [
+        '<strong>1. Nadkola i spód zderzaka (T25 / 10 mm):</strong> Wykręć wkręty nadkoli i osłony dolnej oraz śrubę 10 mm w narożniku błotnika.',
+        '<strong>2. Góra grilla i opuszczenie:</strong> Odkręć górne T30, wypnij zderzak ze ślizgów (odłącz halogeny).',
+        '<strong>3. 3 śruby lampy (10 mm):</strong> Wykręć dwie górne i jedną dolną śrubę reflektora oraz wypnij wtyczkę.'
+      ]
+    },
+    {
+      name: 'Fiat Bravo II, Grande Punto / Evo & Panda – Demontaż',
+      bumper: 'WYMAGANE zdjęcie lub odchylenie zderzaka (w Panda II dostęp częściowy, w Bravo/Punto zderzak w dół).',
+      tools: 'Nasadka 10 mm, Torx T25 / T30.',
+      svgType: 'q5_bumper_drop',
+      steps: [
+        '<strong>1. Nadkola i spód (T25 / 10 mm):</strong> Wykręć śruby dolne i boczne na łączeniu zderzak–błotnik.',
+        '<strong>2. Odchylenie zderzaka:</strong> Odkręć górne śruby pasa i wypnij boki ze ślizgów.',
+        '<strong>3. 3 śruby lampy (10 mm):</strong> Odkręć śruby trzymające reflektor i wysuń do przodu.'
       ]
     }
   ],
@@ -9605,21 +9737,42 @@ const removalDatabase = {
   ],
   'Suzuki': [
     {
-      name: 'Suzuki Vitara (LY), S-Cross & Swift / Jimny – Demontaż',
-      bumper: 'WYMAGANE odchylenie/zdjęcie zderzaka (w Jimny wystarczy zdjęcie przedniego grilla!).',
+      name: 'Suzuki Vitara (LY, 2015+) – Demontaż SUV',
+      bumper: 'WYMAGANE odchylenie/zdjęcie zderzaka (dolne ucho pod zderzakiem + radar w znaczku!).',
       tools: 'Nasadka 10 mm, śrubokręt PH2, wyjmaki do japońskich spinek.',
       svgType: 'q5_bumper_drop',
       steps: [
         '<strong>1. Spinki pasa i nadkoli (10 mm / PH2):</strong> Wyciągnij kołki nad grillem i w nadkolach oraz śrubę narożnika zderzak–błotnik.',
-        '<strong>2. Odchylenie zderzaka:</strong> Odczep rogi ze ślizgów (odłącz halogeny/DRL w zderzaku).',
+        '<strong>2. Odchylenie zderzaka:</strong> Odczep rogi ze ślizgów (odłącz halogeny/DRL i uważaj na radar za emblematem!).',
         '<strong>3. 3 śruby reflektora (10 mm):</strong> Wykręć 2 górne oraz 1 dolno-boczną śrubę 10 mm i wypnij główną kostkę.'
+      ]
+    },
+    {
+      name: 'Suzuki SX4 S-Cross – Demontaż Crossover',
+      bumper: 'WYMAGANE odchylenie/zdjęcie przedniego zderzaka.',
+      tools: 'Nasadka 10 mm, śrubokręt PH2, wyjmaki do spinek.',
+      svgType: 'q5_bumper_drop',
+      steps: [
+        '<strong>1. Nadkola i góra pasa:</strong> Wyjmij spinki nad atrapą i w nadkolach oraz wykręć wkręty narożnika zderzaka.',
+        '<strong>2. Opuszczenie zderzaka:</strong> Wypnij zderzak ze ślizgów bocznych i odepnij halogeny.',
+        '<strong>3. 3 śruby lampy (10 mm):</strong> Odkręć śruby trzymające reflektor LED/Halogen i wypnij kostkę.'
+      ]
+    },
+    {
+      name: 'Suzuki Swift (MZ/FZ/AZ) & Jimny – Demontaż',
+      bumper: 'W Swift wymagane odchylenie zderzaka; w Jimny wystarczy zdjęcie przedniego grilla na spinkach!',
+      tools: 'Nasadka 10 mm, PH2, wyjmaki do spinek.',
+      svgType: 'q5_bumper_drop',
+      steps: [
+        '<strong>1. W Swift:</strong> Spinki grilla + nadkola + odchylenie rogu zderzaka. <strong>W Jimny:</strong> wypnij spinki grilla i wyjmij atrapę do przodu.',
+        '<strong>2. 3 śruby reflektora (10 mm):</strong> Wykręć śruby mocujące reflektor i rozepnij złącze główne.'
       ]
     }
   ],
   'Mitsubishi': [
     {
-      name: 'Mitsubishi Outlander III, ASX, Eclipse Cross & Lancer – Demontaż',
-      bumper: 'WYMAGANE zdjęcie lub odchylenie przedniego zderzaka.',
+      name: 'Mitsubishi Outlander III / IV – Demontaż SUV',
+      bumper: 'WYMAGANE zdjęcie lub odchylenie przedniego zderzaka (w IV gen. lampy dzielone!).',
       tools: 'Nasadka 10 mm, PH2, wyjmaki do spinek.',
       svgType: 'q5_bumper_drop',
       steps: [
@@ -9627,57 +9780,166 @@ const removalDatabase = {
         '<strong>2. Góra grilla i opuszczenie:</strong> Wyjmij spinki pod maską, odczep boki zderzaka ze ślizgów (odepnij halogeny/spryskiwacze).',
         '<strong>3. 3–4 śruby lampy (10 mm):</strong> Odkręć śruby mocujące reflektor i rozepnij kostkę główną.'
       ]
+    },
+    {
+      name: 'Mitsubishi ASX & Eclipse Cross – Demontaż Crossover',
+      bumper: 'WYMAGANE odchylenie/zdjęcie przedniego zderzaka.',
+      tools: 'Nasadka 10 mm, PH2, wyjmaki do spinek.',
+      svgType: 'q5_bumper_drop',
+      steps: [
+        '<strong>1. Spinki pasa i nadkoli:</strong> Wyjmij spinki nad grillem, odkręć śruby w narożnikach nadkoli i pod zderzakiem.',
+        '<strong>2. Odchylenie zderzaka:</strong> Wypnij zderzak ze ślizgów bocznych (odłącz halogeny/DRL).',
+        '<strong>3. 3 śruby lampy (10 mm):</strong> Wykręć górne i dolną śrubę reflektora oraz wypnij wtyk.'
+      ]
+    },
+    {
+      name: 'Mitsubishi Lancer X & L200 – Demontaż',
+      bumper: 'WYMAGANE zdjęcie lub odchylenie zderzaka (w Lancerze X dostęp do dolnej śruby wyłącznie po opuszczeniu zderzaka).',
+      tools: 'Nasadka 10 mm, PH2, wyjmaki do spinek.',
+      svgType: 'q5_bumper_drop',
+      steps: [
+        '<strong>1. Nadkola i góra atrapy:</strong> Wyjmij spinki nad grillem oraz wkręty w nadkolach i pod spodem.',
+        '<strong>2. Odkrycie dolnej śruby:</strong> Odchyl róg zderzaka na zewnątrz, wykręć 3 śruby 10 mm reflektora i wypnij kostkę.'
+      ]
     }
   ],
   'Cadillac': [
     {
-      name: 'Cadillac Escalade, XT5, CTS & ATS (GM) – Demontaż',
-      bumper: 'WYMAGANE pełne zdjęcie lub mocne opuszczenie przedniego zderzaka (typowe śruby 7 mm i 10 mm GM!).',
+      name: 'Cadillac Escalade (GMT900 / K2XX / T1XX) – Demontaż SUV',
+      bumper: 'WYMAGANE zdjęcie przedniego zderzaka/grilla (typowe śruby 7 mm i 10 mm GM!).',
       tools: 'Nasadka 7 mm, 10 mm (przedłużka!), Torx T15 / T20, wyjmaki do kołków GM.',
       svgType: 'q5_bumper_drop',
       steps: [
-        '<strong>1. Nadkola i dolna płyta (7 mm / T15):</strong> Wykręć wkręty <strong>7 mm / T15</strong> w nadkolach, odchyl nadkole i wykręć ukryte śruby <strong>10 mm</strong> narożnika zderzak–błotnik.',
-        '<strong>2. Góra pasa i wiązka (PDC/kamera/obrysówki):</strong> Zdejmij górną osłonę grilla, odczep zderzak ze ślizgów i rozepnij główną wiązkę zderzaka.',
-        '<strong>3. 3–4 śruby lampy (10 mm):</strong> Wykręć górne i boczną dolną śrubę reflektora oraz odepnij złącze GM.'
+        '<strong>1. Nadkola i osłona górna (7 mm / T15):</strong> Wykręć wkręty <strong>7 mm / T15</strong> w nadkolach, odchyl nadkole i wykręć ukryte śruby <strong>10 mm</strong> narożnika zderzak–błotnik.',
+        '<strong>2. Zderzak i wiązka (PDC/kamera/obrysówki):</strong> Zdejmij górną osłonę chłodnicy, odczep zderzak ze ślizgów i rozepnij główną wiązkę zderzaka.',
+        '<strong>3. 3–4 śruby lampy (10 mm):</strong> Wykręć górne i dolną śrubę pionowego reflektora LED i odepnij złącze GM.'
+      ]
+    },
+    {
+      name: 'Cadillac XT4 / XT5 / XT6 – Demontaż Crossover',
+      bumper: 'WYMAGANE zdjęcie przedniego zderzaka (śruby 7 mm i 10 mm GM + wiązka PDC/DRL).',
+      tools: 'Nasadka 7 mm, 10 mm, Torx T15 / T20.',
+      svgType: 'q5_bumper_drop',
+      steps: [
+        '<strong>1. Nadkola i spód (7 mm / T15):</strong> Wykręć wkręty nadkoli i osłony dolnej oraz śruby 10 mm łączące zderzak z błotnikiem.',
+        '<strong>2. Odchylenie zderzaka:</strong> Zdejmij górną osłonę pasa, wypnij zderzak ze ślizgów (rozepnij wiązkę DRL).',
+        '<strong>3. 3 śruby lampy (10 mm):</strong> Wykręć mocowania reflektora i odłącz wtyczkę.'
+      ]
+    },
+    {
+      name: 'Cadillac CTS / ATS / CT5 – Demontaż Sedan',
+      bumper: 'WYMAGANE zdjęcie przedniego zderzaka (długa pionowa lampa schowana pod krawędzią zderzaka!).',
+      tools: 'Nasadka 7 mm, 10 mm, Torx T15 / T20.',
+      svgType: 'q5_bumper_drop',
+      steps: [
+        '<strong>1. Nadkola i płyta dolna (7 mm / T15):</strong> Wykręć śruby płyty dolnej i nadkoli oraz ukrytą śrubę 10 mm w narożniku błotnika.',
+        '<strong>2. Zderzak i wiązka:</strong> Odkręć śruby nad grillem, zdejmij zderzak (uwaga na długi pasek DRL w zderzaku!).',
+        '<strong>3. 3–4 śruby lampy (10 mm):</strong> Odkręć śruby reflektora i wysuń lampę do przodu.'
       ]
     }
   ],
   'RAM': [
     {
-      name: 'RAM 1500 / 2500 / 3500 (DS & DT) – Demontaż',
+      name: 'RAM 1500 Classic / 2500 / 3500 (DS, 2009–2023) – Demontaż BEZ zderzaka!',
       bumper: 'NIE TRZEBA zrzucać stalowego zderzaka — wystarczy zdjęcie atrapy grilla i odblokowanie zapadki przez klapkę w nadkolu!',
-      tools: 'Nasadka 10 mm (z długą przedłużką!), wyjmaki do spinek, mały wkrętak.',
+      tools: 'Nasadka 10 mm (długa przedłużka!), wyjmaki do spinek, mały wkrętak.',
       svgType: 'top_bolts_no_bumper',
       steps: [
         '<strong>1. Górna osłona pasa i atrapa grilla (10 mm):</strong> Wyjmij spinki plastikowej osłony pod maską i wykręć 4 górne śruby <strong>10 mm</strong> grilla, wyciągając atrapę do przodu.',
         '<strong>2. 2 przednie śruby lampy (10 mm):</strong> Odkręć dwie widoczne śruby trzymające reflektor przy grillu.',
-        '<strong>3. Biała zapadka w nadkolu (KLUCZOWE w RAM!):</strong> Otwórz małą klapkę serwisową w przednim nadkolu, sięgnij ręką do góry i pchnij biały suwak blokujący zapadkę lampy — następnie wyszarpnij reflektor z tylnego gniazda kulkowego prosto do przodu!'
+        '<strong>3. Biała zapadka w nadkolu (KLUCZOWE w RAM DS!):</strong> Otwórz małą klapkę serwisową w przednim nadkolu, sięgnij ręką do góry i pchnij biały suwak blokujący zapadkę lampy — następnie wyszarpnij reflektor z tylnego gniazda kulkowego prosto do przodu!'
+      ]
+    },
+    {
+      name: 'RAM 1500 Nowa Generacja (DT, 2019+, Full LED) – Demontaż',
+      bumper: 'WYMAGANE zdjęcie górnej listwy i atrapy grilla oraz małej listwy pod lampą (zderzak stalowy zostaje na aucie!).',
+      tools: 'Nasadka 10 mm, 8 mm, wyjmaki do spinek, taśma ochronna na lakier.',
+      svgType: 'top_bolts_no_bumper',
+      steps: [
+        '<strong>1. Osłona pasa i grill (10 mm):</strong> Wyjmij spinki górnej osłony, odkręć górne śruby grilla i wypnij atrapę do przodu.',
+        '<strong>2. Listwa pod reflektorem:</strong> Delikatnie wypnij lakierowaną listwę pod lampą (uwaga na zatrzaski przy błotniku!).',
+        '<strong>3. 3 śruby reflektora (10 mm):</strong> Wykręć 2 górne i 1 dolną śrubę 10 mm i wysuń reflektor Full LED do przodu.'
       ]
     }
   ],
   'Dodge': [
     {
-      name: 'Dodge Charger, Challenger & Durango – Demontaż',
+      name: 'Dodge Charger (LD, 2011–2023) – Demontaż',
       bumper: 'WYMAGANE zdjęcie przedniego zderzaka (ukryte śruby w nadkolach pod błotnikiem!).',
       tools: 'Nasadka 7 mm, 8 mm, 10 mm, długie przedłużki 1/4", szczypce do nitów plastikowych.',
       svgType: 'q5_bumper_drop',
       steps: [
-        '<strong>1. Nadkola i spód zderzaka (7/8/10 mm):</strong> Wykręć śruby osłony dolnej i nity/wkręty przednich nadkoli, odkręć 2 pionowe śruby łączące zderzak z błotnikiem (od strony nadkola!).',
+        '<strong>1. Nadkola i spód zderzaka (7/8/10 mm):</strong> Wykręć śruby osłony dolnej i nity/wkręty przednich nadkoli, odkręć 2 pionowe śruby łączące zderzak z błotnikiem.',
         '<strong>2. Góra grilla i wypięcie wiązek:</strong> Wyjmij górne spinki, odczep zderzak z bocznych zatrzasków i odepnij obrysówki/PDC/halogeny.',
-        '<strong>3. 3–4 śruby lampy (10 mm):</strong> Wykręć śruby mocujące reflektor i odłącz złącze Mopar.'
+        '<strong>3. 3 śruby lampy (10 mm):</strong> Wykręć śruby mocujące reflektor i odłącz złącze Mopar.'
+      ]
+    },
+    {
+      name: 'Dodge Challenger (LC / LA, 2008–2023) – Demontaż',
+      bumper: 'WYMAGANE zdjęcie przedniego zderzaka (długa maskownica przednia zasłania dolne śruby podwójnych lamp!).',
+      tools: 'Nasadka 7 mm, 8 mm, 10 mm, wyjmaki do spinek Mopar.',
+      svgType: 'q5_bumper_drop',
+      steps: [
+        '<strong>1. Nadkola i dolny splitter (7/10 mm):</strong> Wykręć wkręty dolnej osłony i nadkoli oraz śruby 10 mm w narożnikach zderzak–błotnik.',
+        '<strong>2. Zderzak do przodu:</strong> Wyjmij górne spinki pasa, zdejmij cały zderzak (odepnij obrysówki boczne i halogeny).',
+        '<strong>3. 3–4 śruby reflektora (10 mm):</strong> Wykręć śruby kosza podwójnych lamp i rozepnij złącze (w Hellcat/Scat Pack uwaga na dolot powietrza przez lampę!).'
+      ]
+    },
+    {
+      name: 'Dodge Durango (WD, 2011+) – Demontaż SUV',
+      bumper: 'WYMAGANE zdjęcie lub mocne opuszczenie przedniego zderzaka (konstrukcja zbliżona do Jeep Grand Cherokee WK2!).',
+      tools: 'Nasadka 8 mm, 10 mm, wyjmaki do nitów plastikowych nadkoli.',
+      svgType: 'q5_bumper_drop',
+      steps: [
+        '<strong>1. Nadkola i spód (8/10 mm):</strong> Usuń spinki/nity plastikowe przedniej części nadkola i wykręć śrubę 10 mm zderzak–błotnik.',
+        '<strong>2. Góra grilla i opuszczenie:</strong> Zdejmij górną osłonę, wypnij zderzak z zatrzasków i odłącz wtyki halogenów/PDC.',
+        '<strong>3. 3 śruby lampy (10 mm):</strong> Wykręć śruby mocujące reflektor Bi-Xenon/LED i wypnij wtyk Mopar.'
       ]
     }
   ],
   'Chevrolet': [
     {
-      name: 'Chevrolet Camaro, Corvette, Silverado & Cruze – Demontaż',
-      bumper: 'WYMAGANE zdjęcie lub odchylenie przedniego zderzaka (w USA typowe śruby 7 mm i 10 mm GM!).',
+      name: 'Chevrolet Camaro (V Gen 2010–2015 & VI Gen 2016–2024) – Demontaż',
+      bumper: 'WYMAGANE zdjęcie przedniego zderzaka (typowe śruby 7 mm i 10 mm GM + ukryta śruba od spodu błotnika!).',
       tools: 'Nasadka 7 mm, 10 mm, Torx T15/T20, wyjmaki do spinek GM 1400806.',
       svgType: 'q5_bumper_drop',
       steps: [
-        '<strong>1. Nadkola i spód (7 mm / T15):</strong> Wykręć małe wkręty nadkoli (w Camaro/Cruze często 7 mm lub T15), odchyl nadkole i wykręć śrubę łączącą zderzak z błotnikiem.',
-        '<strong>2. Odchylenie zderzaka:</strong> Wyjmij spinki nad atrapą, wypnij zderzak ze ślizgów (odłącz wtyki obrysówek/DRL).',
+        '<strong>1. Nadkola i spód (7 mm / T15):</strong> Wykręć wkręty <strong>7 mm / T15</strong> w nadkolach oraz śruby 10 mm łączące róg zderzaka z błotnikiem.',
+        '<strong>2. Zderzak do przodu:</strong> Odkręć śruby pod maską nad grillem, wypnij zderzak ze ślizgów (odłącz obrysówki i pasek DRL w zderzaku!).',
         '<strong>3. 3–4 śruby lampy (7 mm / 10 mm):</strong> Wykręć śruby górne i dolne ukryte za krawędzią zderzaka.'
+      ]
+    },
+    {
+      name: 'Chevrolet Corvette (C6 / C7 / C8) – Demontaż',
+      bumper: 'WYMAGANE zdjęcie przedniego zderzaka (w C7/C8 delikatne spinki lakierowane i śruby 7 mm!).',
+      tools: 'Nasadka 7 mm, 10 mm, Torx T15, taśma malarska na ranty błotników.',
+      svgType: 'q5_bumper_drop',
+      steps: [
+        '<strong>1. Osłona dolna i nadkola (7 mm / T15):</strong> Zabezpiecz ranty błotników taśmą, odkręć wkręty nadkoli i dolnego splittera.',
+        '<strong>2. Zderzak i wiązka:</strong> Wykręć górne śruby pod maską, ostrożnie wypnij boki zderzaka i odłącz wiązkę kamer/obrysówek.',
+        '<strong>3. 3 śruby lampy (10 mm):</strong> Odkręć mocowania reflektora i ostrożnie wyjmij lampę (uwaga na lakierowany błotnik kompozytowy!).'
+      ]
+    },
+    {
+      name: 'Chevrolet Silverado (1500 / 2500 HD) – Demontaż Pickup',
+      bumper: 'NIE TRZEBA zrzucać zderzaka w większości roczników — zdejmuje się atrapę grilla i górną listwę!',
+      tools: 'Nasadka 10 mm (przedłużka!), 7 mm, wyjmaki do spinek GM.',
+      svgType: 'top_bolts_no_bumper',
+      steps: [
+        '<strong>1. Osłona pasa i grill (10 mm):</strong> Wyjmij spinki górnej osłony chłodnicy, odkręć śruby 10 mm grilla i pociągnij grill prosto do przodu.',
+        '<strong>2. 3–4 śruby lampy (10 mm):</strong> Wykręć dwie górne śruby 10 mm i dolną śrubę przy błotniku/zderzaku (czasem dostęp z nadkola przez klapkę!).',
+        '<strong>3. Wysunięcie reflektora:</strong> Wyciągnij reflektor do przodu i rozepnij główną kostkę GM.'
+      ]
+    },
+    {
+      name: 'Chevrolet Cruze, Malibu, Equinox & Trax – Demontaż',
+      bumper: 'WYMAGANE zdjęcie lub mocne odchylenie przedniego zderzaka (platforma GM jak Opel Astra J / Insignia / Mokka!).',
+      tools: 'Nasadka 7 mm, 10 mm, Torx T20, wyjmaki do kołków GM.',
+      svgType: 'q5_bumper_drop',
+      steps: [
+        '<strong>1. Nadkola i spód (7 mm / T20):</strong> Wykręć wkręty nadkoli i ukrytą śrubę 7/10 mm na styku zderzaka z błotnikiem.',
+        '<strong>2. Odchylenie zderzaka:</strong> Wyjmij spinki nad grillem, wypnij róg zderzaka ze ślizgu.',
+        '<strong>3. 3 śruby lampy (10 mm):</strong> Wykręć dwie górne i jedną boczną dolną śrubę reflektora oraz wypnij wtyk.'
       ]
     }
   ],
@@ -10201,10 +10463,20 @@ function renderRemovalDetails() {
         '<strong>Wizualizacja 3D (Alfa Romeo Giulia 952):</strong> &#9312; Górna śruba błotnika 10 mm &bull; &#9313; Wewnętrzna przy scudetto &bull; &#9314; Dolno-boczna za opuszczonym zderzakiem.',
         [{ x: 76, y: 30, tip: 'Krok 1: Górna śruba przy błotniku 10 mm', c: '#38bdf8' }, { x: 37, y: 40, tip: 'Krok 2: Wewnętrzna śruba przy grillu / pasie', c: '#38bdf8' }, { x: 57, y: 68, tip: 'Krok 3: Dolno-boczna śruba za rogiem zderzaka', c: '#38bdf8' }]);
     } else if (item.img) {
+      const stepBadges = (item.steps || []).slice(0, 6).map((st, i) => {
+        const shortTip = String(st).replace(/<[^>]+>/g, '').slice(0, 65).replace(/"/g, '');
+        const colors = ['#f97316', '#eab308', '#38bdf8', '#22c55e', '#a855f7', '#ec4899'];
+        return `<button type="button" class="removal-img-pin" onclick="event.stopPropagation(); selectRemovalStepPin(${i})" title="Krok ${i + 1}: ${shortTip}" style="display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; background:${colors[i % colors.length]}; color:#0b1120; border:2px solid #fff; font-weight:800; font-size:12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,0.65);">&#931${2 + i}; Krok ${i + 1}</button>`;
+      }).join('');
       img3d = `
         <figure style="margin:0 0 12px 0; background:#0b1120; border:1px solid #38bdf8; border-radius:10px; padding:8px; text-align:center;">
-          <img src="${item.img}" alt="${(item.imgCap || item.name).replace(/"/g, '')}" onclick="openImgModal(this.src)" title="Kliknij, aby powiększyć na pełny ekran" style="width:100%; max-height:360px; object-fit:cover; border-radius:8px; display:block; margin:0 auto; cursor:zoom-in;">
-          <figcaption style="font-size:12px; color:#93c5fd; margin-top:6px;"><strong>${item.imgCap || item.name}</strong> <span style="color:#4ade80;">(kliknij zdjęcie, aby powiększyć)</span></figcaption>
+          <div style="position:relative; display:inline-block; width:100%; max-width:720px; margin:0 auto;">
+            <img src="${item.img}" alt="${(item.imgCap || item.name).replace(/"/g, '')}" onclick="openImgModal(this.src)" title="Kliknij, aby powiększyć na pełny ekran" style="width:100%; max-height:360px; object-fit:cover; border-radius:8px; display:block; margin:0 auto; cursor:zoom-in;">
+            <div style="position:absolute; left:8px; right:8px; bottom:8px; display:flex; flex-wrap:wrap; gap:6px; justify-content:center; padding:6px 8px; border-radius:8px; background:rgba(2,6,23,0.78); backdrop-filter:blur(4px); border:1px solid rgba(56,189,248,0.35);">
+              ${stepBadges}
+            </div>
+          </div>
+          <figcaption style="font-size:12px; color:#93c5fd; margin-top:7px; line-height:1.45;"><strong>${item.imgCap || item.name}</strong> &bull; <span style="color:#4ade80;">Kliknij krok ①–${Math.min((item.steps || []).length, 6)} albo sprawdź schemat śrub CAD poniżej!</span></figcaption>
         </figure>`;
     }
     const pillsHtml = `
@@ -13071,6 +13343,23 @@ function getAimBrandPhoto(brand, item) {
   if (b === 'Peugeot' && /3008|5008/i.test(m)) return { src: 'img/foto_peugeot_3008.jpg', label: 'Peugeot 3008 II — Imbus 6 mm' };
   if (b === 'Toyota' && /RAV4/i.test(m)) return { src: 'img/foto_toyota_rav4.jpg', label: 'Toyota RAV4 — zębatka PH2 / 8 mm' };
   if (b === 'Tesla' && /Model 3/i.test(m)) return { src: 'img/foto_tesla_model3.jpg', label: 'Tesla Model 3 — regulacja z ekranu Serwis!' };
+  if (b === 'Audi' && /A5/i.test(m)) return { src: 'img/foto_audi_a5.jpg', label: 'Audi A5 — Imbus 6 mm nad lampą' };
+  if (b === 'Audi' && /A7/i.test(m)) return { src: 'img/foto_audi_a7.jpg', label: 'Audi A7 — Imbus 6 mm nad lampą Matrix' };
+  if (b === 'BMW' && /Seria 4|F32|F36|G22/i.test(m)) return { src: 'img/foto_bmw_seria4.jpg', label: 'BMW Seria 4 (F36) — Imbus 6 mm' };
+  if (b === 'BMW' && /X1/i.test(m)) return { src: 'img/foto_bmw_x1.jpg', label: 'BMW X1 (F48) — Imbus 6 mm' };
+  if (b === 'Mercedes-Benz' && /GLE|ML/i.test(m)) return { src: 'img/foto_mb_gle.jpg', label: 'Mercedes GLE (W166) — Imbus 6 mm' };
+  if (b === 'Mercedes-Benz' && /G-Klasa|W463/i.test(m)) return { src: 'img/foto_mb_gklasa.jpg', label: 'Mercedes G-Klasa — śruby przy ramce' };
+  if (b === 'Skoda' && /Kodiaq/i.test(m)) return { src: 'img/foto_skoda_kodiaq.jpg', label: 'Skoda Kodiaq — Imbus 6 mm' };
+  if (b === 'Ford' && /Mondeo Mk3|Mondeo Mk4/i.test(m)) return { src: 'img/foto_ford_mondeo3.jpg', label: 'Ford Mondeo Mk3/Mk4 — Imbus 6 mm / PH2' };
+  if (b === 'Ford' && /Kuga/i.test(m)) return { src: 'img/foto_ford_kuga.jpg', label: 'Ford Kuga — Imbus 6 mm' };
+  if (b === 'Peugeot' && /208/i.test(m)) return { src: 'img/foto_peugeot_208.jpg', label: 'Peugeot 208 — Imbus 6 mm' };
+  if (b === 'Peugeot' && /508/i.test(m)) return { src: 'img/foto_peugeot_508.jpg', label: 'Peugeot 508 — Imbus 6 mm' };
+  if (b === 'Citroen' && /C4/i.test(m)) return { src: 'img/foto_citroen_c4.jpg', label: 'Citroen C4 — Imbus 6 mm' };
+  if (b === 'Dacia' && /Duster/i.test(m)) return { src: 'img/foto_dacia_duster.jpg', label: 'Dacia Duster — Imbus 6 mm' };
+  if (b === 'Nissan' && /Qashqai/i.test(m)) return { src: 'img/foto_nissan_qashqai.jpg', label: 'Nissan Qashqai — zębatka PH2 / 8 mm' };
+  if (b === 'Honda' && /Civic/i.test(m)) return { src: 'img/foto_honda_civic.jpg', label: 'Honda Civic — zębatka PH2 / 8 mm' };
+  if (/Ducato|Boxer|Jumper|Movano C/i.test(m)) return { src: 'img/foto_fiat_ducato.jpg', label: 'Ducato / Boxer / Jumper (bliźniaki) — Imbus 6 mm' };
+  if (/Trafic|Vivaro B|Talento|NV300/i.test(m)) return { src: 'img/foto_renault_trafic.jpg', label: 'Trafic III / Vivaro B (bliźniaki) — Imbus 6 mm' };
   return null;
 }
 

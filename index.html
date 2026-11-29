@@ -669,7 +669,7 @@
     <div class="brand">
       <div class="brand-icon">B</div>
       <div>
-        <h1>Pomocnik by AutoOczy <span style="font-size:11.5px; font-weight:700; color:#fbbf24;">(rozwojowa v21)</span></h1>
+        <h1>Pomocnik by AutoOczy <span style="font-size:11.5px; font-weight:700; color:#fbbf24;">(rozwojowa v22)</span></h1>
     <button type="button" onclick="forceUpdatePwaApp()" style="margin-top:6px; width:100%; padding:5px 8px; border-radius:6px; background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.45); color:#bae6fd; font-size:11.5px; font-weight:700; cursor:pointer;">&#8635; Aktualizuj aplikację (wyczyść cache)</button>
         <span>Osobowe &bull; Ciężarowe &bull; 12V/24V</span>
       </div>
@@ -1290,6 +1290,7 @@
         <div id="connectionGuide" class="alert ok" style="margin-bottom:12px;"></div>
         <div id="connectorVisualBox" class="svg-wrap" style="margin-bottom:12px;"></div>
         <div id="modelPinTable"></div>
+        <div id="internalHarnessBox" style="margin-top:14px;"></div>
         <div id="modelCalibrationBox" class="alert" style="margin-top:12px;"></div>
         <div class="alert warn" style="margin-top:10px; margin-bottom:0;">
           <strong>Zasada bezpiecznego podpinania kablami:</strong> Nawet w tym samym modelu w zależności od rocznika (przedlift / LCI) oraz rynku (EU / USA) układ pinów bywa inny. Zawsze sprawdź grubość przewodów (masa i zasilanie są grube 1,5–2,5 mm&sup2;, linie CAN/LIN cienkie 0,35–0,5 mm&sup2;) i potwierdź po VIN w dokumentacji OEM (erWin, ISTA, WIS, SDP3, PTT, MAN Mantis).
@@ -4520,6 +4521,11 @@ function onModelChange() {
     return `<tr${hi}><td><code>Pin ${row.p}</code></td><td>${row.color}</td><td>${row.fn}</td></tr>`;
   }).join('');
   document.getElementById('modelPinTable').innerHTML = `<table><thead><tr><th>Pin</th><th>Przewód / Typ</th><th>Funkcja</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+  const harnessEl = document.getElementById('internalHarnessBox');
+  if (harnessEl && typeof renderInternalHarnessSection === 'function') {
+    harnessEl.innerHTML = renderInternalHarnessSection(brand, model);
+  }
 
   const calBox = document.getElementById('modelCalibrationBox');
   const is24 = (model.voltage || '').includes('24V');
@@ -10411,24 +10417,274 @@ function jumpToPinoutMatch(brand, idx) {
   }
 }
 
+function getInternalHarnessSpec(brand, model) {
+  const txt = ((brand || '') + ' ' + (model.name || '') + ' ' + (model.note || '')).toLowerCase();
+  const is24v = (model.voltage || '').includes('24V');
+  const isMatrix = /matrix|multibeam|laser|iq\.light|intellilux|pixel|hd\s*matrix|digital\s*light|led|fle|tms|hli/.test(txt);
+  const isXenon = /xenon|bi-xenon|d1s|d2s|d3s|d4s|hid|afl|ahl|afs/.test(txt);
+  const isAfs = /afs|ahl|afl|skręt|dynamic|ils|corner|matrix|multibeam/.test(txt);
+
+  let supplier = 'Hella / Valeo / AL (Automotive Lighting)';
+  let riskNote = 'W autach z lat 2002–2013 izolacja wewnętrzna potrafi się kruszyć pod wpływem temperatury w lampie — przed naprawą sprawdź przewody przy soczewce i wtyczce głównej. Używaj wyłącznie przewodów cienkościennych FLRY-B lub silikonowych 180°C (TXL).';
+  let kitHint = 'Naprawiaj pojedynczo (przewód po przewodzie) z koszulką termokurczliwą z klejem albo wymień na gotowy zestaw wiązki wewnętrznej P&P.';
+
+  if (/porsche|cayenne|955|957|958|macan|panamera/.test(txt)) {
+    supplier = 'Automotive Lighting (AL) / Hella (Porsche)';
+    riskNote = 'KRYTYCZNA USTERKA (Cayenne 955 / 957 / 958): biodegradowalna izolacja przewodów wewnątrz lampy masowo pęka i odpada płatami (zwłaszcza przy żarówce H3 doświetlania i zasilaniu przetwornicy D1S) — zwarcia palą przetwornicę i wywołują błąd AFS / Check Dipped Beam!';
+    kitHint = 'Dla Cayenne 955/957/958 dostępne są gotowe zamienne wiązki wewnętrzne P&P (lub odbudowa na przewodzie silikonowym 180°C 1,5 mm² moc + 0,5 mm² sygnały).';
+  } else if (/audi/.test(txt) && (/c6|4f|q7|4l|b8|8k|c7|4g|8r/.test(txt) || isXenon)) {
+    supplier = 'Hella / Valeo / AL (Grupa VAG Audi)';
+    riskNote = 'TYPOWA AWARIA (Audi A6 C6 4F / Q7 4L / A4 B8 / Q5 8R): pękająca izolacja na przewodach przesłony Bi-Xenon (2-pin, 0,5 mm²) oraz przy ruchomym silniczku AFS. Skrętkę CAN (pomarańczowo-zielona / pomarańczowo-brązowa) po naprawie ZAWSZE ponownie skręć!';
+    kitHint = 'Przy naprawie A6 C6 / Q7 4L wymień wszystkie kruche przewody na FLRY-B 1,0–1,5 mm² (zasilanie przetwornicy) i 0,5 mm² (cewka przesłony + 4-pin silnik AFS).';
+  } else if (/audi|volkswagen|vw|skoda|seat|cupra/.test(txt) && isMatrix) {
+    supplier = 'Hella / Valeo / Marelli AL (VAG Matrix / IQ.Light)';
+    riskNote = 'ARCHITEKTURA MATRIX / IQ.LIGHT: główna wiązka doprowadza grube zasilanie Kl.30/Kl.31 (1,5 mm²) + magistralę CAN/LIN (0,35 mm²) do modułów mocy na spodzie lampy (4M0 907 397 / 4K0 941 572 / 7PP 941 572), a dopiero ze sterownika idą wielopinowe taśmy/wiązki do matrycy LED i wentylatora 3/4-pin PWM.';
+    kitHint = 'Sprawdź ciągłość przewodów wentylatora (sygnał Tacho) — jego brak lub zwarcie ogranicza moc mijania w sterowniku 4B/D6/D7!';
+  } else if (/bmw/.test(txt) && /e60|e61|e90|e91|e92|e70|e71|e87|e65/.test(txt)) {
+    supplier = 'Hella / AL / ZKW (BMW E-seria Dynamic Xenon AHL)';
+    riskNote = 'KRYTYCZNA USTERKA (BMW E60/E90/E70 AHL): eko-izolacja kruszy się na zgięciu ruchomej soczewki skrętnej oraz przy gnieździe żarówki H8 ringów (wysoka temperatura!). Zwarcie wewnętrzne nabija licznik zwarć w module FRM (po 50 próbach FRM odcina kanał na stałe!).';
+    kitHint = 'Dostępne gotowe zestawy naprawcze wiązek wewnętrznych pod E60/E90; po naprawie zwarcia ZAWSZE sprawdź i zresetuj licznik zwarć w FRM (Tool32 / ISTA).';
+  } else if (/bmw/.test(txt)) {
+    supplier = 'Hella / Automotive Lighting / ZKW (BMW F / G / X-seria)';
+    riskNote = 'ARCHITEKTURA BMW TMS / FLE2 / LHM: zewnętrzna wtyczka zasila moduł TMS/FLE przykręcony od spodu lampy (1,5 mm² + magistrala LIN/CAN 0,35 mm²). Najczęstsza usterka to zalanie gniazda wewnętrznego na spodzie obudowy — zielony nalot na pinach między wiązką a płytką TMS/FLE.';
+    kitHint = 'Przy wymianie zalanego modułu TMS/FLE obowiązkowo oczyść lub wymień wewnętrzną wtyczkę łączącą wiązkę lampy z modułem (inaczej spali nowy moduł!).';
+  } else if (/mercedes/.test(txt)) {
+    supplier = 'Hella / Automotive Lighting (Mercedes ILS / Multibeam / Digital Light)';
+    riskNote = 'MERCEDES W211 / W212 / W204 / W205 / W213: w W211/W204/W212 izolacja potrafi twardnieć przy palniku D1S i cewce przesłony; w W205/W213/W222 wiązka wewnętrzna łączy gniazdo główne z dolnym sterownikiem HLI/PXL, wentylatorem chłodzącym oraz podwójnym silniczkiem krokowym ILS.';
+    kitHint = 'Pamiętaj o kodzie QR/DataMatrix z obudowy przy wymianie modułu mocy HLI; wewnątrz lampy nie lutuj przewodów WN (D1S) — wymień kompletny przewód ekranowany.';
+  } else if (/opel/.test(txt)) {
+    supplier = 'Hella (Opel Insignia / Astra J-K AFL+ & IntelliLux Matrix)';
+    riskNote = 'OPEL AFL+ / INTELLUX: w Insignii A / Astrze J przetwornica leży płasko na dnie obudowy (woda spływa prosto w złącze wewnętrzne wiązki!). W AFL+ wewnątrz biegnie dodatkowa wiązka 4-pin do obrotowego bębna przesłony 9-trybowej.';
+    kitHint = 'Po rozszczelnieniu zawsze wyjmij wtyczkę z dolnego modułu i sprawdź, czy nie ma korozji na pinach zasilania 1,5 mm² i LIN.';
+  } else if (/volvo/.test(txt)) {
+    supplier = 'Valeo / Hella (Volvo P3 ABL & SPA Full LED Młot Thora)';
+    riskNote = 'VOLVO P3 / SPA: w XC60/S60/V70 P3 przewody silniczka skrętu ABL pracują na zgięciu pod soczewką; w nowszych SPA (XC60/XC90 II) wewnętrzna wiązka łączy gniazdo główne z modułem LED (HCM) i diodami Młota Thora (częste przegrzewanie złączki przy światłowodzie DRL).';
+    kitHint = 'Sprawdź ciągłość masy (brązowy/czarny 1,5 mm²) oraz czystość styków modułu HCM przed wklejeniem klosza.';
+  } else if (/toyota|lexus|mazda|honda|nissan|subaru|suzuki|mitsubishi/.test(txt)) {
+    supplier = 'Koito / Stanley / Ichikoh (Azja)';
+    riskNote = 'KONSTRUKCJA KOITO / STANLEY: bardzo trwała izolacja, ale często stosowane jest sterowanie masą lub osobny układ zasilania cewki przesłony Bi-Xenon/Bi-LED (2-pin 0,5 mm²). Przetwornica D4S/D2S (Denso/Koito) ma ekranowany przewód WN wpuszczany przez gumową przelotkę od spodu.';
+    kitHint = 'Nie rozcinaj przewodu wysokiego napięcia między przetwornicą Denso/Koito a gniazdem D4S — wymienia się go w całości z gniazdem.';
+  } else if (/kia|hyundai/.test(txt)) {
+    supplier = 'Hyundai Mobis / SL Corporation';
+    riskNote = 'KIA / HYUNDAI: częste usterki wiązki przy płytce DRL/kierunku LED (przegrzewanie rezystorów/złączki przy światłowodzie) oraz słabe uszczelnienie tylnej klapki prowadzące do korozji styków wewnętrznych.';
+    kitHint = 'Przy regeneracji DRL sprawdź gniazdo 3/4-pin zasilające płytkę LED i zmierz spadek napięcia pod obciążeniem.';
+  } else if (/ford|renault|peugeot|citroen|dacia|fiat|alfa/.test(txt)) {
+    supplier = 'Valeo / Visteon / Marelli (Europa)';
+    riskNote = 'VALEO / VISTEON / MARELLI: częste utlenianie pinów masy w głównej wtyczce wewnętrznej (Ford Focus/Mondeo, Peugeot/Citroen) oraz przegrzane złączki żarówek H7/DRL. W lampach Pure Vision / Full LED wiązka zasila moduł drivera LED i układ poziomowania 3/4-pin.';
+    kitHint = 'Sprawdź oporność na masie (Kl.31) oraz temperaturę wsuwek przy żarówkach halogenowych — wymień wypalone konektory na mosiężne.';
+  } else if (is24v) {
+    supplier = 'Hella / Valeo / Vignal (Ciężarowe 24V — DIN 72585)';
+    riskNote = 'INSTALACJA 24V (TIR): wyższe napięcie (24–28,8 V) oznacza mniejszy prąd, ale wibracje w ciężarówkach powodują pękanie żył miedzianych przy wejściu do gniazda 7-pin DIN i wtyczek przetwornic 24V. Wymagane przewody FLRY-B 1,0–2,5 mm² i koszulki z klejem.';
+    kitHint = 'Wszystkie połączenia w lampie 24V zabezpieczaj przed drganiami (opaski/uchwyty) i korozją solną (szczelne złącza IP67).';
+  }
+
+  const circuits = [];
+  if (isMatrix) {
+    circuits.push({ name: 'Zasilanie modułu mocy LED / Matrix (Kl.30 / 56b)', color: 'Czerwony lub Czarno-czerwony (DIN)', gauge: '1,5 mm² (FLRY-B / TXL)', target: 'Gniazdo główne → Sterownik LED (TMS / FLE / HLI / 4M0)', load: is24v ? '24V, 2–5A' : '12–13,5V, 4–12A' });
+    circuits.push({ name: 'Masa główna (Kl.31)', color: 'Brązowy lub Czarny', gauge: '1,5–2,5 mm² (FLRY-B)', target: 'Wspólna szyna masy → Moduł LED + Wentylator + Silniczki', load: 'Powrót prądu (0 Ω)' });
+    circuits.push({ name: 'Magistrala danych CAN-H / CAN-L / LIN', color: 'Skrętka Pomarańczowo-zielona / Brązowa (lub Biało-fioletowa LIN)', gauge: '0,35 mm² (skręcana!)', target: 'Gniazdo główne → Sterownik główny lampy (CAN/LIN)', load: 'Sygnał 2,5V / 12V (ZAKAZ +12V!)' });
+    circuits.push({ name: 'Taśma / wiązka diod matrycy LED + DRL + Kierunek', color: 'Wielokolorowa wiązka sterownika (Czarny/Biały/Żółty/Niebieski)', gauge: '0,35–0,75 mm²', target: 'Wyjście sterownika LED → Płytki MCPCB (Mijania / Drogowe / DRL)', load: 'Prąd stały CC (0,3–1,5A, 15–45V DC!)' });
+    circuits.push({ name: 'Wentylator chłodzący LED (3/4-pin PWM)', color: 'Czarny (GND), Czerwony (+12V), Żółty (Tacho), Niebieski (PWM)', gauge: '0,35 mm²', target: 'Sterownik LED → Wentylator radiatora soczewki', load: '12V, 0,15–0,4A + sygnał RPM' });
+    circuits.push({ name: 'Silniczek poziomowania / skrętu (krokowy 4-pin)', color: '4 żyły równoległe (Czarny/Biały/Niebieski/Żółty lub Szary)', gauge: '0,35–0,5 mm²', target: 'Sterownik LED/AFS → Cewki A+/A- oraz B+/B- (10–50 Ω)', load: 'Impulsowy krokowy (<0,5A)' });
+  } else if (isXenon) {
+    circuits.push({ name: 'Zasilanie przetwornicy HID (Wejście DC)', color: 'Czerwony / Żółto-czarny (+12V) + Brązowy/Czarny (Masa)', gauge: '1,0–1,5 mm² (FLRY-B / silikon)', target: 'Gniazdo główne → Złącze zasilania przetwornicy D1S/D2S/D3S', load: 'Start 8–10A, praca ~3,5A' });
+    circuits.push({ name: 'Przewód Wysokiego Napięcia (WN / HV)', color: 'Gruby przewód ekranowany w oplocie (Czarny/Czerwony/Szary)', gauge: 'Specjalny WN 25 kV', target: 'Przetwornica → Zapłonnik / Palnik D1S/D2S/D3S', load: 'Zapłon 25 000 V / praca 42–85V AC (NIE CIĄĆ!)' });
+    circuits.push({ name: 'Cewka przesłony Bi-Xenon (Drogowe)', color: 'Biały / Żółty (+12V) + Brązowy/Czarny (Masa)', gauge: '0,5–0,75 mm²', target: 'Gniazdo główne (lub moduł) → Elektromagnes pod soczewką (2-pin)', load: '12V, 0,5–1,2A (często kruszy się!)' });
+    circuits.push({ name: 'Silniczek poziomowania / skrętu AFS (3 lub 4-pin)', color: '4 żyły cienkie (krokowy AFS) lub 3 żyły (analog)', gauge: '0,35–0,5 mm²', target: 'Moduł AFS / Kostka → Silnik regulacji pionowej + skręt L/P', load: 'Cewki 10–50 Ω (<0,5A)' });
+    circuits.push({ name: 'Pozycja / DRL / Ringi / Doświetlanie H3-H7 / Kierunek', color: 'Szary (Pozycja 58), Czarno-biały/Zielony (Kierunek), Żółty (H3/H7)', gauge: '0,5–1,0 mm² (przy H3/H7 min. 1,0 mm²!)', target: 'Gniazdo główne → Oprawki żarówek / Moduł DRL', load: '12V, 0,5–4,5A' });
+    if (isAfs) {
+      circuits.push({ name: 'Magistrala AFS (CAN / LIN)', color: 'Skrętka Pomarańczowo-zielona / Pomarańczowo-brązowa', gauge: '0,35 mm² (skręcana)', target: 'Gniazdo główne → Moduł skrętu AFS na spodzie/boku lampy', load: 'Komunikacja cyfrowa (nie podawać +12V)' });
+    }
+  } else {
+    circuits.push({ name: 'Światła mijania (H7 / H4 / H11)', color: 'Żółty / Żółto-czarny (+12V) + Brązowy (Masa)', gauge: '1,5 mm² (FLRY-B / konektor ceramiczny)', target: 'Gniazdo główne → Kostka żarówki mijania', load: is24v ? '24V, ~3A (70W)' : '12V, ~4,6A (55W)' });
+    circuits.push({ name: 'Światła drogowe (H1 / H7 / HB3)', color: 'Biały / Biało-czarny (+12V) + Brązowy (Masa)', gauge: '1,5 mm² (FLRY-B)', target: 'Gniazdo główne → Kostka żarówki drogowej', load: is24v ? '24V, ~3A' : '12V, ~5A (55–65W)' });
+    circuits.push({ name: 'Kierunkowskaz + Pozycja / DRL', color: 'Czarno-biały/Zielony (Kierunek) + Szary (Pozycja 58)', gauge: '0,5–1,0 mm²', target: 'Gniazdo główne → Oprawka PY21W / W5W / Płytka DRL', load: '12V, 0,4–1,8A' });
+    circuits.push({ name: 'Silniczek poziomowania (3-pin)', color: 'Brązowy (GND), Czerwony/Żółty (+12V), Fioletowy/Niebieski (Sygnał)', gauge: '0,5 mm²', target: 'Gniazdo główne → Korektor wysokości (3-pin)', load: '12V + sygnał 0–12V (lub LIN)' });
+  }
+
+  return { supplier, riskNote, kitHint, isMatrix, isXenon, isAfs, is24v, circuits };
+}
+
+function renderInternalHarnessSection(brand, model) {
+  const spec = getInternalHarnessSpec(brand, model);
+  const techBadge = spec.isMatrix ? 'Matrix / Full LED (CAN/LIN + Sterownik mocy)' : (spec.isXenon ? 'Bi-Xenon / HID' + (spec.isAfs ? ' + AFS Skręt' : '') : 'Halogen / Klasyczna 12V/24V');
+
+  const blocks = spec.isMatrix ? [
+    { y: 22,  col: '#ef4444', wire: '1,5 mm² Kl.30 / Kl.31', title: 'Moduł Mocy LED (TMS/FLE/HLI/4M0)', sub: 'Zasilanie główne + Masa wspólna' },
+    { y: 74,  col: '#f59e0b', wire: '0,35 mm² Skrętka CAN/LIN', title: 'Szyna Sterowania (CAN / LIN)', sub: 'Komunikacja z BCM/Gateway (ZAKAZ +12V)' },
+    { y: 126, col: '#38bdf8', wire: '0,5–0,75 mm² Prąd CC', title: 'Matryca LED + DRL + Kierunek', sub: 'Zasilanie prądowe ze sterownika (15–45V)' },
+    { y: 178, col: '#a855f7', wire: '0,35 mm² 3/4-pin PWM', title: 'Wentylator Chłodzący + Tacho', sub: 'Brak RPM = tryb awaryjny lampy!' },
+    { y: 230, col: '#22c55e', wire: '0,35–0,5 mm² 4-pin', title: 'Silniczek Krokowy Poziomu / AFS', sub: '2 cewki A/B (10–50 Ω)' }
+  ] : spec.isXenon ? [
+    { y: 22,  col: '#ef4444', wire: '1,5 mm² +12V / Masa', title: 'Przetwornica HID + Kabel WN 25kV', sub: 'Start 10A • Kabla WN nie ciąć/nie lutować!' },
+    { y: 74,  col: '#f59e0b', wire: '0,5–0,75 mm² 2-pin', title: 'Przesłona Bi-Xenon (Elektromagnes)', sub: 'Często kruszy się izolacja przy soczewce!' },
+    { y: 126, col: '#22c55e', wire: '0,35–0,5 mm² 4-pin', title: 'Silniczki Poziomowania i Skrętu AFS', sub: 'Zgięcie ruchomej soczewki (przetarcia!)' },
+    { y: 178, col: '#38bdf8', wire: '0,5–1,0 mm²', title: 'DRL / Ringi / H3 Doświetlanie / Kierunek', sub: 'Sprawdź konektory przy H3/H8 (temperatura)' },
+    { y: 230, col: '#a855f7', wire: '0,35 mm² Skrętka', title: 'Moduł Skrętu AFS / CAN-LIN', sub: 'Zachowaj skręt pary przewodów CAN!' }
+  ] : [
+    { y: 34,  col: '#ef4444', wire: '1,5 mm² Żółty + Brąz', title: 'Żarówka Mijania (H7 / H4 / H11)', sub: 'Konektor ceramiczny — częste wypalanie styku' },
+    { y: 94,  col: '#f59e0b', wire: '1,5 mm² Biały + Brąz', title: 'Żarówka Drogowa (H1 / H7 / HB3)', sub: 'Pełny prąd 5A — gruby przewód FLRY-B' },
+    { y: 154, col: '#38bdf8', wire: '0,5–1,0 mm²', title: 'Pozycja / DRL / Kierunkowskaz', sub: 'Wspólna masa Kl.31 (sprawdź opór styku)' },
+    { y: 214, col: '#22c55e', wire: '0,5 mm² 3-pin', title: 'Silniczek Poziomowania (3-pin)', sub: 'Pin 1 GND, Pin 2 +12V, Pin 3 Sygnał 0–12V' }
+  ];
+
+  const svgRows = blocks.map(b => `
+    <path d="M 148 145 C 205 145, 200 ${b.y + 20}, 270 ${b.y + 20}" fill="none" stroke="${b.col}" stroke-width="3" stroke-linecap="round"/>
+    <rect x="172" y="${b.y + 8}" width="92" height="16" rx="4" fill="#0f172a" stroke="${b.col}" stroke-width="1"/>
+    <text x="218" y="${b.y + 19}" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="700">${b.wire}</text>
+    <rect x="270" y="${b.y}" width="278" height="40" rx="8" fill="#1e293b" stroke="${b.col}" stroke-width="1.5"/>
+    <text x="280" y="${b.y + 16}" fill="#f8fafc" font-size="11" font-weight="700">${b.title}</text>
+    <text x="280" y="${b.y + 31}" fill="#94a3b8" font-size="9.5">${b.sub}</text>
+  `).join('');
+
+  const svg = `
+    <svg viewBox="0 0 560 285" style="width:100%; height:auto; background:#070d1a; border-radius:10px; border:1px solid #334155; display:block;">
+      <text x="12" y="16" fill="#38bdf8" font-size="11" font-weight="700">SCHEMAT WIĄZKI WEWNĘTRZNEJ REFLEKTORA — ${techBadge}</text>
+      <rect x="12" y="72" width="136" height="146" rx="10" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
+      <text x="80" y="96" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700">GŁÓWNA KOSTKA</text>
+      <text x="80" y="112" text-anchor="middle" fill="#cbd5e1" font-size="9.5">WEJŚCIE Z AUTA</text>
+      <text x="80" y="132" text-anchor="middle" fill="#94a3b8" font-size="9">(${model.pins.length}-pin • ${model.voltage})</text>
+      <rect x="24" y="148" width="112" height="56" rx="6" fill="#1e293b" stroke="#475569"/>
+      <text x="80" y="166" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">WEWNĄTRZ OBUDOWY</text>
+      <text x="80" y="181" text-anchor="middle" fill="#cbd5e1" font-size="8.5">Rozgałęzienie wiązki</text>
+      <text x="80" y="195" text-anchor="middle" fill="#94a3b8" font-size="8.5">FLRY-B / TXL / Silikon</text>
+      ${svgRows}
+    </svg>`;
+
+  const tableRows = spec.circuits.map(c => `
+    <tr>
+      <td><strong>${c.name}</strong></td>
+      <td>${c.color}</td>
+      <td><code>${c.gauge}</code></td>
+      <td>${c.target}</td>
+      <td style="font-size:12px;">${c.load}</td>
+    </tr>`).join('');
+
+  return `
+    <div style="border:1px solid #38bdf8; border-radius:12px; padding:12px; background:linear-gradient(160deg, rgba(15,23,42,0.95), rgba(12,74,110,0.28));">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h4 style="margin:0; color:#7dd3fc;">&#128268; Schemat Wiązki Wewnętrznej w Lampie: ${model.name}</h4>
+        <span class="badge" style="background:#0369a1; color:#fff;">Dostawca: ${spec.supplier}</span>
+      </div>
+      ${svg}
+      <div style="overflow-x:auto; margin-top:10px;">
+        <table>
+          <thead><tr><th>Obwód wewnątrz lampy</th><th>Kolor przewodu (DIN / OEM)</th><th>Przekrój naprawczy</th><th>Trasa wewnątrz obudowy</th><th>Prąd / Napięcie</th></tr></thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      </div>
+      <div class="alert warn" style="margin-top:10px; margin-bottom:6px; font-size:12.5px;">
+        <strong>Typowe usterki wiązki wewnętrznej dla tego modelu:</strong> ${spec.riskNote}<br>
+        <strong>Zalecenie naprawcze:</strong> ${spec.kitHint}
+      </div>
+      <div style="font-size:11.5px; color:#94a3b8; line-height:1.45;">
+        <em>Uwaga techniczna:</em> Producenci lamp (Hella, Valeo, AL, ZKW, Koito) nie udostępniają fabrycznych schematów samej wiązki wewnętrznej w ELSA/ISTA/WIS (publikują tylko główną wtyczkę z auta). Kolory żył w środku lampy mogą się różnić między seriami — przed przecięciem <strong>zawsze sprawdź ciągłość brzęczykiem multimetru</strong> między pinem z powyższej tabeli głównej kostki a gniazdem wewnątrz lampy i wymieniaj przewody <strong>pojedynczo</strong>!
+      </div>
+    </div>`;
+}
+
 const oemCrossRef = [
-  { prefs: ['63117316147','63117355073','63117440877','63117421578','63117316187','63117440880','63117440875','6311727','6311731','6311734'], brand: 'BMW', label: 'BMW Moduł TMS / FLE / Lampa F/G/X-seria (RealOEM gr. 63)', unsealQuery: '63117', pinQuery: 'BMW X1' },
-  { prefs: ['6311','6312'], brand: 'BMW', label: 'BMW Reflektor / Osprzęt RealOEM Grupa 63 (sprawdź przedlift vs LCI i RHD/LHD)', unsealQuery: '6311', pinQuery: 'BMW Seria F' },
-  { prefs: ['131','132','133','134','390','391','1ZT','1216'], brand: 'Opel', label: 'Opel / Vauxhall GM (Astra H/J/K, Vectra C, Insignia A/B AFL / IntelliLux)', unsealQuery: '13226', pinQuery: 'Insignia' },
-  { prefs: ['A166','A176','A246','A167','A177','A221','A222','A223','A000826','A247','A295','A297','A463'], brand: 'Mercedes-Benz', label: 'Mercedes-Benz A/B/ML/GLE/S/EQE/EQS/G (przetwornica AL A1669002800 / Multibeam HLI / Digital Light)', unsealQuery: 'A166', pinQuery: 'W176' },
-  { prefs: ['A203','A204','A205','A206','A211','A212','A213','A253','A254','A117','A118','A156','A209','A218'], brand: 'Mercedes-Benz', label: 'Mercedes-Benz C/E/GLC/CLA/CLS (ILS / Multibeam HLI / Digital Light W206)', unsealQuery: 'A205', pinQuery: 'W205' },
-  { prefs: ['A906','A907','A910','A447','A639'], brand: 'Mercedes-Benz', label: 'Mercedes-Benz Sprinter W906/W907 & Vito/V-Klasa W639/W447 (Halogen / LED ILS)', unsealQuery: 'W907', pinQuery: 'Sprinter' },
-  { prefs: ['A960','A961','9618205039','9618205139'], brand: 'Pojazdy Ciężarowe (TIR 24V)', label: 'Mercedes-Benz Actros MP4 / MP5 / ProCabin (24V FM/ASAM)', unsealQuery: 'Actros', pinQuery: 'Actros' },
-  { prefs: ['58024392880','58029054780'], brand: 'Pojazdy Ciężarowe (TIR 24V)', label: 'Iveco S-Way 24V (złącze 7-pin Proplast / Full LED)', unsealQuery: 'S-Way', pinQuery: 'Iveco S-Way' },
-  { prefs: ['7482251237','7423645385'], brand: 'Pojazdy Ciężarowe (TIR 24V)', label: 'Renault T-Range / T-Evo 24V (moduł FCIOM / złącze FCI)', unsealQuery: 'Renault T-Range', pinQuery: 'Renault T-Range' },
-  { prefs: ['26010','26060','26025','26075','26055','77010','8200'], brand: 'Renault', label: 'Renault (Clio, Megane II–IV, Scenic, Talisman, Laguna, Captur, Kadjar, Austral, Master/Trafic)', unsealQuery: '26010', pinQuery: 'Megane IV' },
-  { prefs: ['26010','26060','26025','26075','26000'], brand: 'Nissan', label: 'Nissan (Qashqai J10/J11/J12, X-Trail T31/T32/T33, Juke, Leaf, Micra, Navara)', unsealQuery: 'Qashqai', pinQuery: 'Qashqai' },
-  { prefs: ['2188994'], brand: 'Pojazdy Ciężarowe (TIR 24V)', label: 'DAF XF / XG / XG+ 2021+ 24V (architektura VIC-3)', unsealQuery: '2188994', pinQuery: 'DAF XF/XG' },
-  { prefs: ['24056515','24056514','824'], brand: 'Pojazdy Ciężarowe (TIR 24V)', label: 'Volvo FH4 / FH5 24V AFS LED (LCM / J1939)', unsealQuery: '24056515', pinQuery: 'Volvo FH5' },
-  { prefs: ['2655848','2674390','2379882','ST4235','ST4236'], brand: 'Pojazdy Ciężarowe (TIR 24V)', label: 'Scania Next Gen R/S/G/P 24V (Full LED & zestaw DRL ST4235F)', unsealQuery: '2655848', pinQuery: 'Scania Next Gen' },
-  { prefs: ['92101','92102'], brand: 'Kia', label: 'Hyundai / Kia reflektor główny (częsta awaria płytki DRL LED!)', unsealQuery: '92101', pinQuery: 'Kia' },
-  { prefs: ['81110','81150'], brand: 'Toyota', label: 'Toyota / Lexus (Koito — miękki klej butyl + ukryte wkręty narożne)', unsealQuery: '81110', pinQuery: 'Toyota' }
+  // === BMW (RealOEM gr. 63 + moduły TMS / FLE / LHM) ===
+  { prefs: ['63117271906','63117271905','7271906','7271905'], brand: 'BMW', modelHint: 'BMW Seria 3 F30 / F31 (2012–2015 przedlift)', partType: 'Reflektor Bi-Xenon (ZKW / AL — 905 Lewa / 906 Prawa)', whatCanDo: 'Regeneracja wypalonych odbłyśników ZKW/AL (często słabe światła!), wymiana klosza na twardym kleju PU (ciężkie rozklejanie — lepiej cięcie lub specjalny płyn), naprawa/wymiana zalanego modułu TMS od spodu lampy, retrofit Bi-LED 3.0" z zachowaniem ringów DRL.', unsealQuery: 'F30', pinQuery: 'BMW Seria F' },
+  { prefs: ['63117314531','63117314532','63117338701','63117338702','63117419615','63117419616'], brand: 'BMW', modelHint: 'BMW Seria 3 F30/F31/F34 & Seria 4 F32/F36 (Bi-Xenon / Full LED LCI)', partType: 'Reflektor główny BMW F-seria (nieparzysty = Lewa, parzysty = Prawa)', whatCanDo: 'Wymiana klosza (klej twardy PU), regeneracja soczewek lub retrofit Bi-LED, wymiana/kodowanie modułu FLE/TMS (wymaga ISTA/E-Sys Teach-in LED po wymianie), uszczelnienie gniazda dolnego modułu.', unsealQuery: 'F30', pinQuery: 'BMW Seria F' },
+  { prefs: ['63117316147','63117355073','63117440877','63117421578','63117316187','63117440880','63117440875','63117316217','63117305235'], brand: 'BMW', modelHint: 'BMW Seria 3/4/5/7/X3/X5 (F10, F30, F15, G30)', partType: 'Moduł sterujący lampy BMW TMS / FLE / LHM (przykręcany od spodu/boku)', whatCanDo: 'Najczęstsza ofiara zalania lampy wodą! Przed montażem nowego modułu obowiązkowo uszczelnij klosz/obudowę, wyczyść zielony nalot ze styków wiązki wewnętrznej i wykonaj kodowanie VO/FA + inicjalizację LED (ISTA / E-Sys / ThinkCar).', unsealQuery: 'F10', pinQuery: 'BMW Seria F' },
+  { prefs: ['6311727','6311731','6311734','6311735','6311741','6311744','6311747','6311948','6311','6312'], brand: 'BMW', modelHint: 'BMW Seria E / F / G / X (RealOEM Grupa 63 — Oświetlenie)', partType: 'Reflektor lub sterownik oświetlenia BMW (sprawdź końcówkę: nieparzysta = Lewa, parzysta = Prawa)', whatCanDo: 'Regeneracja odbłyśników i kloszy (twardy klej PU), naprawa kruszącej się wiązki wewnętrznej (E60/E90/E70 AHL + reset licznika zwarć FRM), wymiana/kodowanie TMS/FLE2/Laser, konwersja lamp USA → EU (wykodowanie sidemarkerów + symetryczna soczewka).', unsealQuery: '6311', pinQuery: 'BMW Seria F' },
+
+  // === AUDI / VAG (Reflektory 941 + Moduły mocy 907 / 4M0 / 4K0 / 7PP) ===
+  { prefs: ['4M0907397','4M0907397A','4M0907397B','4M0907397C','4M0907397D','4M0907397AC','4M0907397AD'], brand: 'Audi', modelHint: 'Audi A3 8V / A4 B9 (8W) / A5 F5 / Q5 FY / Q7 4M / VW Golf 7.5 / Passat B8 / Skoda', partType: 'Sterownik / Moduł mocy LED & DRL (Keboda / Continental — przykręcany do lampy)', whatCanDo: 'Zasila diody DRL, mijania lub matrycę Matrix LED. Uwaga: wersje literowe (A/B/C/D/AC/AD) NIE ZAWSZE są zamienne bez parametryzacji ZDC! Po wymianie sprawdź błędy w sterowniku 4B/D6/D7, zrób parametryzację (ODIS / VCP) i sprawdź szczelność uszczelki modułu.', unsealQuery: 'A4 B9', pinQuery: 'Audi A4 B9' },
+  { prefs: ['4K0941572','4K0941591','7PP941572','7PP941597','992941571','992941572'], brand: 'Audi', modelHint: 'Audi A6 C8 / Q7-Q8 4M8 / VW Touareg CR / IQ.Light / Porsche 9Y0 / Skoda Matrix', partType: 'Moduł mocy HD Matrix LED / IQ.Light (Continental / Hella)', whatCanDo: 'Główny sterownik mocy matrycy LED. Przy wymianie nowego modułu wymagana parametryzacja ZDC (ODIS / VCP), zdjęcie Ochrony Komponentu (CP) oraz kalibracja matrycy (nastawy podstawowe IDE03675 → regloskop → IDE03676).', unsealQuery: 'Matrix', pinQuery: 'Audi A6 C8' },
+  { prefs: ['8K0941043','8K0941044','8K0941029','8K0941030','8K0941003','8K0941004','8K0941'], brand: 'Audi', modelHint: 'Audi A4 B8 (8K, 2008–2015 przedlift i lift)', partType: 'Reflektor główny Audi A4 B8 (Bi-Xenon D3S / Halogen — nieparzysty = L, parzysty = P)', whatCanDo: 'Klasyk warsztatowy! Twardy klej PU (rozklejanie płynem lub cięcie). Regeneracja odbłyśnika D3S lub retrofit na Bi-LED 3.0" (ramka pod Hella/AL), wymiana wypalonej przetwornicy Mitsubishi/Valeo, wymiana klosza, naprawa zżółkniętych światłowodów DRL (lift), konwersja USA → EU.', unsealQuery: '8K0941', pinQuery: 'Audi A4 B8' },
+  { prefs: ['8W0941033','8W0941034','8W0941773','8W0941774','8W0941'], brand: 'Audi', modelHint: 'Audi A4 B9 (8W, 2016–2023) Bi-Xenon / Full LED / Matrix LED', partType: 'Reflektor główny Audi A4 B9 (8W)', whatCanDo: 'Wymiana klosza (klej twardy PU), regeneracja lub wymiana modułów 4M0 907 397 (po wymianie parametryzacja), naprawa wiązki wewnętrznej i wentylatora LED, kalibracja 4B/09 (SFD w nowszych rocznikach!).', unsealQuery: 'A4 B9', pinQuery: 'Audi A4 B9' },
+  { prefs: ['4F0941029','4F0941030','4F0941003','4F0941004','4F0941'], brand: 'Audi', modelHint: 'Audi A6 C6 (4F, 2004–2011) Bi-Xenon / AFS / Lift LED', partType: 'Reflektor główny Audi A6 C6 (Hella — miękki butyl w przedlifcie / twardszy w lifcie)', whatCanDo: 'Bardzo często wypalone odbłyśniki Hella E55 (słabe światła) + KRUSZĄCA SIĘ IZOLACJA WIĄZKI WEWNĘTRZNEJ (błąd AFS / zwarcia na przesłonie!). Idealny pod regenerację lub retrofit Bi-LED 3.0" Hella 3R + pełną odbudowę wiązki wewnętrznej FLRY-B.', unsealQuery: 'A6 C6', pinQuery: 'Audi A6 C6' },
+  { prefs: ['4G0941043','4G0941044','4G0941033','4G0941034','4G0941773','4G0941774','4G0941'], brand: 'Audi', modelHint: 'Audi A6 C7 (4G, 2011–2018) Bi-Xenon / Full LED / Matrix LED', partType: 'Reflektor główny Audi A6 C7 (Hella — klej twardy PU)', whatCanDo: 'Regeneracja soczewki Bi-Xenon D3S lub retrofit Bi-LED, naprawa/wymiana wypalonych diod DRL (żółknięcie światłowodów!), wymiana klosza i uszczelnienie pod modułami mocy.', unsealQuery: 'A6 C7', pinQuery: 'Audi A6 C7' },
+  { prefs: ['8R0941029','8R0941030','8R0941043','8R0941044','8R0941','80A941'], brand: 'Audi', modelHint: 'Audi Q5 8R (2008–2017) & Q5 FY (80A, 2017+)', partType: 'Reflektor główny Audi Q5 (Bi-Xenon D3S / Full LED / Matrix)', whatCanDo: 'W Q5 8R słynne wypalone odbłyśniki (idealny retrofit Bi-LED 3.0") + wymiana klosza i naprawa przetwornicy 8K0 941 597; w Q5 FY (80A) moduły LED 4M0 907 397 i kalibracja Matrix.', unsealQuery: 'Q5', pinQuery: 'Audi Q5' },
+  { prefs: ['4L0941029','4L0941030','4M0941033','4M0941034','4L0941','4M0941','4K0941'], brand: 'Audi', modelHint: 'Audi Q7 4L / Q7-Q8 4M / A6 C8 4K', partType: 'Reflektor główny Audi Q7 / Q8 / A6 C8', whatCanDo: 'W Q7 4L częsta krusząca się wiązka wewnętrzna + wypalone soczewki Bi-Xenon (szybki demontaż na sankach!). W 4M/4K Matrix/Laser: naprawa kloszy, modułów 4M0/4K0, test szczelności 50 mbar i kalibracja.', unsealQuery: 'Q7', pinQuery: 'Audi Q7' },
+  { prefs: ['8K0941597','8K0941597E','8K0941597C','W003T22071'], brand: 'Audi', modelHint: 'Audi A3/A4 B8/A5/A6 C7/Q5/Q7 & VW CC/Touareg', partType: 'Przetwornica ksenon D3S/D4S (Mitsubishi Electric — OEM VAG)', whatCanDo: 'Częsta awaria po zalaniu dolnej części lampy. Zanim założysz nową przetwornicę: sprawdź szczelność klosza (test 40–60 mbar), wymień spaloną uszczelkę gniazda i sprawdź palnik D3S (stary palnik potrafi uszkodzić nową przetwornicę!).', unsealQuery: '8K0941', pinQuery: 'Audi A4 B8' },
+
+  // === VW / SKODA / SEAT ===
+  { prefs: ['3C0941753','3C0941754','3C0941751','3C0941752','3AA941753','3AA941754','3C0941','3AA941'], brand: 'Volkswagen', modelHint: 'VW Passat B6 (3C) / Passat B7 (3AA) / CC', partType: 'Reflektor główny VW Passat B6/B7 (Bi-Xenon AFS / Halogen)', whatCanDo: 'W Passacie B6/B7 bardzo częste wypalenie odbłyśników Valeo/AL + przetarcie wiązki wewnętrznej na skrętnej soczewce AFS (błąd 02627/02628). Idealny pod retrofit Bi-LED 3.0" i wymianę klosza.', unsealQuery: 'Passat', pinQuery: 'Passat' },
+  { prefs: ['3G1941035','3G1941036','3G1941081','3G1941082','3G1941'], brand: 'Volkswagen', modelHint: 'VW Passat B8 (3G, 2014–2023) Full LED / Top LED / IQ.Light', partType: 'Reflektor główny VW Passat B8 (MQB)', whatCanDo: 'Wymiana klosza (twardy klej PU), naprawa parowania i uszczelnianie modułów 4M0/7PP, regeneracja/wymiana płytek DRL, kodowanie i nastawy podstawowe sterownika 4B/55.', unsealQuery: 'Passat B8', pinQuery: 'Passat B8' },
+  { prefs: ['5G1941033','5G1941034','5G1941753','5G1941754','5G1941','5H1941'], brand: 'Volkswagen', modelHint: 'VW Golf 7 / Golf 7.5 (5G) & Golf 8 (5H IQ.Light)', partType: 'Reflektor główny VW Golf 7 / 7.5 / 8 (Bi-Xenon / LED / IQ.Light)', whatCanDo: 'W Golf 7 częsta wymiana klosza i regeneracja soczewki D3S lub konwersja USA → EU. W Golf 7.5/8 LED/IQ.Light: moduły 7PP/4M0, kalibracja 4B (w Golf 8 wymagane odblokowanie SFD!).', unsealQuery: 'Golf 7', pinQuery: 'Golf 7' },
+  { prefs: ['7L6941039','7L6941040','7P1941033','7P1941034','7L6941','7P1941'], brand: 'Volkswagen', modelHint: 'VW Touareg I (7L) & Touareg II (7P)', partType: 'Reflektor główny VW Touareg (demontaż na sankach!)', whatCanDo: 'W Touaregu 7L słynna krusząca się wiązka wewnętrzna + wypalona soczewka (jak w Porsche Cayenne!). Szybki wyjazd lampy kluczem imbus 5/6 mm bez ściągania zderzaka. Idealny pod odbudowę wiązki FLRY-B i retrofit Bi-LED.', unsealQuery: 'Touareg', pinQuery: 'Touareg' },
+  { prefs: ['5E1941015','5E1941016','5E1941017','5E1941018','5E3941','5E1941'], brand: 'Skoda', modelHint: 'Skoda Octavia III (5E, 2013–2020) & Octavia IV (NX / 5E3)', partType: 'Reflektor główny Skoda Octavia III / IV (Bi-Xenon / Full LED / Matrix)', whatCanDo: 'W Octavii III przedlift często wypalone soczewki D3S + żółknący światłowód paska DRL (wymiana diody DRL + klosza). W Octavii IV Matrix wymagane SFD przy nastawach podstawowych!', unsealQuery: 'Octavia', pinQuery: 'Skoda Octavia' },
+  { prefs: ['3T1941017','3T1941018','3V1941015','3V1941016','3T1941','3V1941','1Z1941'], brand: 'Skoda', modelHint: 'Skoda Superb II (3T) / Superb III (3V) / Octavia II (1Z)', partType: 'Reflektor główny Skoda Superb / Octavia II', whatCanDo: 'W Superb II/III AFS częste wypalenie odbłyśników (idealny retrofit Bi-LED 3.0") + wymiana klosza i regeneracja układu AFS.', unsealQuery: 'Superb', pinQuery: 'Skoda' },
+
+  // === PORSCHE ===
+  { prefs: ['955631','957631','958631','9Y0941','970631','991631','9P1941'], brand: 'Porsche', modelHint: 'Porsche Cayenne 955 / 957 / 958 / 9Y0, Panamera 970, Macan, 911', partType: 'Reflektor główny Porsche (Bi-Xenon PDLS / Matrix LED)', whatCanDo: 'W Cayenne 955/957/958 nr 1 to KRYTYCZNE KRUSZENIE SIĘ WIĄZKI WEWNĘTRZNEJ (wymiana na zestaw P&P lub przewody silikonowe 180°C) + regeneracja odbłyśnika + polerowanie/wymiana klosza (szybki demontaż na sankach!).', unsealQuery: 'Cayenne', pinQuery: 'Porsche' },
+
+  // === MERCEDES-BENZ ===
+  { prefs: ['A205906','205906','A205900','205900'], brand: 'Mercedes-Benz', modelHint: 'Mercedes C-Klasa W205 / S205 / C205 (2014–2021)', partType: 'Reflektor LED High Performance / ILS Multibeam lub moduł HLI', whatCanDo: 'Bardzo częste parowanie i zalanie dolnego modułu HLI/LED (A205900...). Uszczelnienie klosza (twardy klej PU), czyszczenie pinów wiązki wewnętrznej, wymiana modułu + obowiązkowe wpisanie kodu QR (LED binning) w Xentry / DTS Monaco.', unsealQuery: 'W205', pinQuery: 'W205' },
+  { prefs: ['A212820','212820','A212906','212906','A212900','212900'], brand: 'Mercedes-Benz', modelHint: 'Mercedes E-Klasa W212 / S212 (2009–2016)', partType: 'Reflektor Bi-Xenon ILS / Full LED lub przetwornica AL/Hella', whatCanDo: 'W W212 przedlift regeneracja wypalonych soczewek Bi-Xenon D1S + naprawa wiązki wewnętrznej; w W212 lift Full LED wymiana klosza, naprawa parowania i modułów mocy A212900.', unsealQuery: 'W212', pinQuery: 'W212' },
+  { prefs: ['A213906','213906','A213900','213900','A222906','A222900'], brand: 'Mercedes-Benz', modelHint: 'Mercedes E-Klasa W213 / S-Klasa W222 (Multibeam LED 84 diody)', partType: 'Reflektor Multibeam LED / Moduł HLI-PXL', whatCanDo: 'Wymiana klosza (klej twardy PU), regeneracja parujących gniazd modułów dolnych, test szczelności 50 mbar, kodowanie kodów QR LED w Xentry / DTS Monaco i kalibracja kamery/świateł.', unsealQuery: 'W213', pinQuery: 'W213' },
+  { prefs: ['A166','A176','A246','A167','A177','A221','A223','A000826','A247','A295','A297','A463'], brand: 'Mercedes-Benz', modelHint: 'Mercedes A/B/ML/GLE/S/EQE/EQS/G (W166, W176, W222, W223, W463)', partType: 'Reflektor lub przetwornica AL (A1669002800) / Moduł Multibeam HLI', whatCanDo: 'Wymiana klosza, naprawa zalanych sterowników dolnych, regeneracja soczewek lub kodowanie kodów QR LED (Xentry / DTS Monaco).', unsealQuery: 'A166', pinQuery: 'W176' },
+  { prefs: ['A203','A204','A206','A211','A253','A254','A117','A118','A156','A209','A218'], brand: 'Mercedes-Benz', modelHint: 'Mercedes C/E/GLC/CLA/CLS (W204, W211, W253, C117/118, W218)', partType: 'Reflektor Bi-Xenon / ILS / Multibeam / Digital Light', whatCanDo: 'W W211/W204 częsta krusząca się wiązka wewnętrzna + wypalone odbłyśniki (idealny retrofit Bi-LED 3.0"); w nowszych (W253/W206) naprawa szczelności i modułów HLI.', unsealQuery: 'A205', pinQuery: 'W205' },
+  { prefs: ['A906','A907','A910','A447','A639'], brand: 'Mercedes-Benz', modelHint: 'Mercedes Sprinter W906/W907 & Vito/V-Klasa W639/W447', partType: 'Reflektor dostawczy Halogen / LED High Performance ILS', whatCanDo: 'Wymiana zmatowiałych kloszy, regeneracja odbłyśników (często wypalone od długiej jazdy), naprawa gniazd masy i modułów LED w W447/W907.', unsealQuery: 'W907', pinQuery: 'Sprinter' },
+
+  // === PRZETWORNICE UNIWERSALNE (AL / HELLA / VALEO / KOITO / MITSUBISHI) ===
+  { prefs: ['1307329','1307329312','1307329263','1307329270','1307329315'], brand: 'BMW', modelHint: 'BMW E90/F30/F10, Mercedes W204/W212/W166, Audi, Mini, Volvo (AL Bosch)', partType: 'Przetwornica ksenon D1S / D3S (Automotive Lighting / Bosch Gen 4–6)', whatCanDo: 'Jedna z najpopularniejszych przetwornic w Europie! Przy awarii zawsze sprawdź czy nie dostała się woda przez górny klosz (wysuszenie + test 50 mbar) oraz zmierz stary palnik D1S/D3S.', unsealQuery: 'BMW', pinQuery: 'BMW Seria F' },
+  { prefs: ['5DV009','5DV008','5DV007','5DV009000','5DV009610','5DV009720'], brand: 'Audi', modelHint: 'Audi A6 C6, BMW E60, Mercedes W211, Opel Insignia/Astra J, Skoda Superb II, Ford', partType: 'Przetwornica ksenon Hella (5DV — D1S / D2S / D3S)', whatCanDo: 'Bardzo popularna przetwornica Hella (w Insignii A leży na dnie i często tonie w wodzie!). Uwaga: 5DV 009 000 (D2S/D1S) vs 5DV 009 720 (D1S Opel) mają różne oprogramowanie — dobieraj po dokładnym numerze!', unsealQuery: 'Insignia', pinQuery: 'Insignia' },
+  { prefs: ['89034934','89035113','LAD5GL','LAD5G','89030471'], brand: 'Audi', modelHint: 'Audi A4 B6/B7, VW Passat B6, Renault Megane II/Laguna, Peugeot 607, Volvo S60/XC90, Porsche Cayenne 955', partType: 'Przetwornica ksenon Valeo (LAD5G 12-pin / LAD5GL 4-pin — D1S/D2S)', whatCanDo: 'Sprawdź stan gniazda 4-pin/12-pin (częsta korozja) i izolację przewodów w lampie (szczególnie w Cayenne 955 i Passat B6!).', unsealQuery: 'Passat', pinQuery: 'Passat' },
+  { prefs: ['W3T','W3T19371','W3T13271','85967'], brand: 'Toyota', modelHint: 'Honda, Mazda, Mitsubishi, Acura, Toyota, Lexus (Mitsubishi Electric / Denso Koito)', partType: 'Przetwornica ksenon D2S / D4S (Azja)', whatCanDo: 'Przetwornice Denso (85967-...) obsługują głównie bezrtęciowe D4S (42V) — NIGDY nie wkładaj palnika D2S (85V) do przetwornicy D4S! Uszczelnij gumową przelotkę kabla WN od spodu lampy.', unsealQuery: 'Toyota', pinQuery: 'Toyota' },
+
+  // === OPEL / FORD / VOLVO / RENAULT / NISSAN / PSA / AZJA / USA / TESLA ===
+  { prefs: ['131','132','133','134','390','391','1ZT','1216'], brand: 'Opel', modelHint: 'Opel Astra H / J / K, Vectra C, Insignia A / B, Corsa, Mokka (AFL+ / IntelliLux)', partType: 'Reflektor lub moduł Opel / GM (Hella / Valeo)', whatCanDo: 'W Insignii A/Astrze J AFL+ uszczelnienie klosza i ratowanie dolnej przetwornicy 5DV (często zalana!), regeneracja soczewek AFL+ lub wymiana klosza. W Astrze K/Insignii B IntelliLux: naprawa modułu LED i programowanie GDS2.', unsealQuery: '13226', pinQuery: 'Insignia' },
+  { prefs: ['BM51','F1EB','DS73','JX7B','AM51','6M21','8M51'], brand: 'Ford', modelHint: 'Ford Focus Mk2/Mk3/Mk4, Mondeo Mk4/Mk5, Kuga, S-Max, Fiesta', partType: 'Reflektor główny Ford (Halogen / Bi-Xenon / Dynamic LED)', whatCanDo: 'Szybki demontaż w Focusie/Mondeo (2 śruby od góry!). Częsta wymiana zmatowiałych kloszy, regeneracja soczewek Hella/Visteon na Bi-LED oraz naprawa utlenionych styków masy w kostce wewnętrznej.', unsealQuery: 'Focus', pinQuery: 'Ford' },
+  { prefs: ['3129','3138','3142','3165','3222'], brand: 'Volvo', modelHint: 'Volvo S60/V60/XC60/V70 (P3) & XC60/XC90/S90 II (SPA Młot Thora)', partType: 'Reflektor główny Volvo (Bi-Xenon ABL / Full LED Młot Thora)', whatCanDo: 'Błyskawiczny demontaż na 2 śledziach (P3)! Regeneracja wypalonych soczewek Valeo ABL, naprawa przetartych przewodów skrętu pod soczewką, a w SPA naprawa zżółkniętego DRL Młot Thora i modułu HCM.', unsealQuery: 'Volvo', pinQuery: 'Volvo' },
+  { prefs: ['26010','26060','26025','26075','26055','77010','8200'], brand: 'Renault', modelHint: 'Renault Clio IV/V, Megane III/IV, Scenic, Talisman, Laguna, Captur, Kadjar, Master / Nissan Qashqai', partType: 'Reflektor główny Renault / Nissan (Valeo — często miękki butyl lub Pure Vision LED)', whatCanDo: 'Wymiana klosza, regeneracja odbłyśników (w Megane III/Laguna częsty retrofit Bi-LED), w Megane IV/Talisman Pure Vision naprawa pożółkłego paska LED C-Shape (światłowód + dioda DRL).', unsealQuery: '26010', pinQuery: 'Megane IV' },
+  { prefs: ['980','981','982','967','1608','1611'], brand: 'Peugeot', modelHint: 'Peugeot 208 / 308 T9 / 3008 / 508 / Citroen C4 / C5 Aircross / DS', partType: 'Reflektor główny PSA / Stellantis (Valeo / Full LED)', whatCanDo: 'Wymiana kloszy, regeneracja wypalonych soczewek ksenonowych (508/C5), naprawa żółknących lub migających pasków DRL LED (308 T9 / 3008 / 508).', unsealQuery: 'Peugeot', pinQuery: 'Peugeot' },
+  { prefs: ['92101','92102'], brand: 'Kia', modelHint: 'Kia Sportage III/IV/V, Ceed, Optima, Sorento & Hyundai Tucson, i30, i40, Santa Fe', partType: 'Reflektor główny Hyundai / Kia (Mobis — miękki klej butyl!)', whatCanDo: 'Łatwe rozklejanie w piekarniku (butyl)! Słynna usterka: przepalająca/migająca płytka DRL LED (wymiana/naprawa drivera DRL), regeneracja soczewki lub montaż Bi-LED 3.0", konwersja USA → EU.', unsealQuery: '92101', pinQuery: 'Kia' },
+  { prefs: ['81110','81150','81145','81185'], brand: 'Toyota', modelHint: 'Toyota Corolla, RAV4, Camry, C-HR, Avensis, Yaris & Lexus IS / NX / RX', partType: 'Reflektor główny Toyota / Lexus (Koito — miękki klej butyl + ukryte wkręty narożne!)', whatCanDo: 'Bardzo przyjazne do rozklejania (butyl, pamiętaj o ukrytych małych wkrętach krzyżakowych w narożnikach klosza!). Świetna baza pod retrofit Bi-LED 3.0" oraz konwersję lamp z USA → EU.', unsealQuery: '81110', pinQuery: 'Toyota' },
+  { prefs: ['KD53','B45A','G44N','KB8A','BJS7'], brand: 'Mazda', modelHint: 'Mazda 3 (BM/BP), Mazda 6 (GJ/GL), CX-5 (KE/KF), CX-30', partType: 'Reflektor główny Mazda (Stanley / Koito — AFS / ALH Matrix)', whatCanDo: 'Miękki klej butylowy (dobre rozklejanie). Regeneracja odbłyśnika Bi-Xenon, wymiana klosza, naprawa mechanizmu AFS lub konwersja USA → EU (w USA brak p-mgielnego i symetryczna linia).', unsealQuery: 'Mazda', pinQuery: 'Mazda' },
+  { prefs: ['680','681','682','550','551','0518'], brand: 'Jeep', modelHint: 'Jeep Grand Cherokee WK2, Wrangler, RAM 1500, Dodge Charger / Challenger / Durango', partType: 'Reflektor główny FCA / Mopar (USA / EU — Bi-Xenon / LED)', whatCanDo: 'Konwersja USA → EU (wymiana soczewki na asymetryczną ECE + wyłączenie pomarańczowego obrysu/sidemarkera), regeneracja wypalonego Bi-Xenonu D3S (WK2) lub retrofit na mocne Bi-LED 3.0".', unsealQuery: 'Jeep', pinQuery: 'Jeep' },
+  { prefs: ['107737','151495','103431','145616'], brand: 'Tesla', modelHint: 'Tesla Model 3 / Model Y / Model S / Model X (Full LED / Matrix)', partType: 'Reflektor główny Tesla (Hella / Samsung Matrix LED)', whatCanDo: 'Wymiana pękniętego klosza, naprawa parowania, wymiana spalonego górnego paska DRL (częsta awaria w Model S/3 przedlift) oraz konwersja lamp USA → EU (w Model 3/Y wymagana konfiguracja w trybie serwisowym!).', unsealQuery: 'Tesla', pinQuery: 'Tesla' },
+
+  // === CIĘŻAROWE TIR 24V ===
+  { prefs: ['A960','A961','9618205039','9618205139'], brand: 'Pojazdy Ciężarowe (TIR 24V)', modelHint: 'Mercedes-Benz Actros MP4 / MP5 / ProCabin (24V)', partType: 'Reflektor ciężarowy 24V (FM / ASAM)', whatCanDo: 'Wymiana klosza, regeneracja odbłyśników 24V, naprawa wtyczki 7-pin DIN / wiązki wewnętrznej na wibracjach, wymiana przetwornicy 24V.', unsealQuery: 'Actros', pinQuery: 'Actros' },
+  { prefs: ['58024392880','58029054780'], brand: 'Pojazdy Ciężarowe (TIR 24V)', modelHint: 'Iveco S-Way 24V', partType: 'Reflektor ciężarowy 24V Full LED (złącze 7-pin Proplast)', whatCanDo: 'Diagnostyka 24V na stole, wymiana klosza i uszczelnienie pod złączem Proplast.', unsealQuery: 'S-Way', pinQuery: 'Iveco S-Way' },
+  { prefs: ['7482251237','7423645385'], brand: 'Pojazdy Ciężarowe (TIR 24V)', modelHint: 'Renault T-Range / T-Evo 24V', partType: 'Reflektor ciężarowy 24V (moduł FCIOM)', whatCanDo: 'Regeneracja klosza/odbłyśnika, diagnostyka 24V, naprawa wiązki na wibracjach.', unsealQuery: 'Renault T-Range', pinQuery: 'Renault T-Range' },
+  { prefs: ['2188994'], brand: 'Pojazdy Ciężarowe (TIR 24V)', modelHint: 'DAF XF / XG / XG+ 2021+ (24V)', partType: 'Reflektor ciężarowy 24V Full LED (VIC-3)', whatCanDo: 'Wymiana klosza, test szczelności i zasilania 24V na stole.', unsealQuery: '2188994', pinQuery: 'DAF XF/XG' },
+  { prefs: ['24056515','24056514','824'], brand: 'Pojazdy Ciężarowe (TIR 24V)', modelHint: 'Volvo FH4 / FH5 24V AFS LED', partType: 'Reflektor ciężarowy 24V (LCM / J1939)', whatCanDo: 'Wymiana zmatowiałego klosza, naprawa modułu DRL V-Shape i wiązki wewnętrznej 24V.', unsealQuery: '24056515', pinQuery: 'Volvo FH5' },
+  { prefs: ['2655848','2674390','2379882','ST4235','ST4236'], brand: 'Pojazdy Ciężarowe (TIR 24V)', modelHint: 'Scania Next Gen R / S / G / P (24V)', partType: 'Reflektor ciężarowy 24V Full LED / zestaw DRL ST4235F', whatCanDo: 'Wymiana klosza, naprawa/wymiana żółknącego modułu DRL (zestaw ST4235F), diagnostyka 24V.', unsealQuery: '2655848', pinQuery: 'Scania Next Gen' }
 ];
+
+function parseSmartOemHint(clean) {
+  if (!clean || clean.length < 5) return null;
+  let side = '';
+  const lastDigitMatch = clean.match(/(\d)[A-Z]{0,2}$/);
+  if (lastDigitMatch) {
+    const d = parseInt(lastDigitMatch[1], 10);
+    side = (d % 2 === 1) ? 'prawdopodobnie Lewa strona (kierowcy — końcówka nieparzysta)' : 'prawdopodobnie Prawa strona (pasażera — końcówka parzysta)';
+  }
+  if (/^[0-9A-Z]{3}941\d{3}/.test(clean)) {
+    return { brand: 'Audi', title: 'Numer OEM Grupy VAG — dział 941 (Reflektor / Lampa / Moduł oświetlenia)', side, info: 'Prefiks „' + clean.slice(0,3) + '” oznacza platformę auta (Audi / VW / Skoda / Seat), a grupa „941” to oświetlenie zewnętrzne. Sprawdź klosz (klej PU), regenerację soczewki / Bi-LED oraz wiązkę wewnętrzną i kalibrację (01539 / 4B).' };
+  }
+  if (/^[0-9A-Z]{3}907\d{3}/.test(clean)) {
+    return { brand: 'Audi', title: 'Numer OEM Grupy VAG — dział 907 (Sterownik / Moduł mocy LED / AFS)', side: '', info: 'Grupa „907” w VAG to sterowniki elektroniczne (moduły LED/DRL/AFS na lampie). Przy wymianie zwróć uwagę na końcową literę indeksu (wersja HW/SW) i wymagane kodowanie / parametryzację ZDC (ODIS / VCP).' };
+  }
+  if (/^1(EL|ZS|EX|ZT|N0|LG)/.test(clean)) {
+    return { brand: '', title: 'Numer katalogowy HELLA (Reflektor OEM / zamiennik jakości OEM)', side, info: 'Kod Hella (1EL/1ZS/1EX = reflektor główny). Hella dostarcza lampy dla Audi, BMW, Mercedesa, VW, Opla i Porsche — wpisz dodatkowo markę auta lub kliknij Google/Allegro poniżej, żeby zobaczyć dokładny model.' };
+  }
+  if (/^(043|044|045|046|047)\d{3}/.test(clean)) {
+    return { brand: '', title: 'Numer katalogowy VALEO (Reflektor OEM)', side, info: 'Kod Valeo — częsty producent reflektorów dla Renault, Peugeot, Citroen, Audi, VW, Volvo i Forda. Zwróć uwagę na twardość kleju i stan wiązki przy soczewce.' };
+  }
+  if (/^100\d{5}/.test(clean)) {
+    return { brand: 'Toyota', title: 'Numer katalogowy KOITO (Reflektor OEM Azja)', side, info: 'Producent Koito (Toyota, Lexus, Subaru, Mazda, Nissan). Lampy Koito zazwyczaj mają miękki klej butylowy (łatwe rozklejanie po wykręceniu małych wkrętów narożnych!).' };
+  }
+  return null;
+}
+
+function jumpToCar360Brand(brand) {
+  openView('home');
+  const bSel = document.getElementById('car360Brand');
+  if (bSel) {
+    const key = resolveDbBrandKey(removalDatabase, brand);
+    if (key) {
+      bSel.value = key;
+      onCar360BrandChange();
+      bSel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
 
 function decodeVinOrOem(raw) {
   const out = document.getElementById('vinOemResult');
@@ -10488,9 +10744,9 @@ function decodeVinOrOem(raw) {
         ${modelGuess ? `<strong>Rozpoznany model / platforma z VIN:</strong> <u style="color:#4ade80;">${modelGuess.label}</u><br>` : `<span style="font-size:12px; color:#cbd5e1;">Dla tej marki kod modelu w VIN (np. BMW/Opel/Ford) odczytasz jednym kliknięciem z bazy online poniżej lub z list po marce.</span><br>`}
         ${isUSA ? `<span style="color:#fbbf24; font-weight:700;">Uwaga: VIN zaczyna się od „${clean[0]}” &rarr; rynek Ameryka Płn. (USA/Kanada/Meksyk) — sprawdź dział Konwersja USA &rarr; EU!</span><br>` : ''}
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-          ${pinHit ? `<button class="btn secondary" onclick="jumpToPinoutMatch('${pinHit.brand}', ${pinHit.idx})">Pinout / Test na stole (${pinHit.brand}) &rarr;</button>` : ''}
-          ${remQ ? `<button class="btn secondary" onclick="jumpToRemovalByQuery('${remQ}')">Demontaż z auta + Klucze &rarr;</button>` : ''}
-          ${unsealHit ? `<button class="btn secondary" onclick="jumpToUnsealMatch('${unsealHit.brand}', ${unsealHit.idx})">Rozklejanie / Awarie (${unsealHit.brand}) &rarr;</button>` : ''}
+          ${pinHit ? `<button class="btn secondary" onclick="jumpToPinoutMatch('${pinHit.brand}', ${pinHit.idx})">&#128268; Pinout + Wiązka Wewnętrzna (${pinHit.brand}) &rarr;</button>` : ''}
+          ${remQ ? `<button class="btn secondary" onclick="jumpToRemovalByQuery('${remQ}')">&#128295; Demontaż z auta + Klucze &rarr;</button>` : ''}
+          ${unsealHit ? `<button class="btn secondary" onclick="jumpToUnsealMatch('${unsealHit.brand}', ${unsealHit.idx})">&#128293; Rozklejanie / Awarie (${unsealHit.brand}) &rarr;</button>` : ''}
           ${isUSA ? `<button class="btn secondary" onclick="openView('usa')">Konwersja USA &rarr; EU &rarr;</button>` : ''}
           <button class="btn" onclick="fetchOnlineVin('${clean}')">&#127760; Pobierz dokładny model online (NHTSA)</button>
         </div>
@@ -10500,7 +10756,7 @@ function decodeVinOrOem(raw) {
     return;
   }
 
-  // 2) Sprawdź prefiksy krzyżowe OEM + wielowyrazowe wyszukiwanie po modelu/marce dla WSZYSTKICH baz!
+  // 2) Sprawdź rozbudowaną bazę OEM (sortowanie od najdokładniejszego/najdłuższego prefiksu!) + wszystkie bazy
   const tokens = txt.toLowerCase().replace(/\bvw\b/g, 'volkswagen').split(/[\s,+/–-]+/).filter(t => t.length >= 2);
   const tokenMatch = (str) => {
     const h = str.toLowerCase();
@@ -10510,7 +10766,22 @@ function decodeVinOrOem(raw) {
     return tokens.length > 0 && tokens.every(tok => h.includes(tok));
   };
 
-  const xHits = oemCrossRef.filter(x => x.prefs.some(p => clean.startsWith(p) || clean.includes(p)) || tokenMatch(x.label + ' ' + x.brand));
+  const xScored = [];
+  oemCrossRef.forEach(x => {
+    let bestLen = 0;
+    x.prefs.forEach(p => {
+      const pu = p.toUpperCase();
+      if (clean.startsWith(pu) || clean.includes(pu)) {
+        if (pu.length > bestLen) bestLen = pu.length;
+      }
+    });
+    if (bestLen > 0) xScored.push({ x, score: bestLen + 100 });
+    else if (tokenMatch((x.modelHint || '') + ' ' + (x.partType || '') + ' ' + x.brand)) xScored.push({ x, score: 10 });
+  });
+  xScored.sort((a, b) => b.score - a.score);
+  const xHits = xScored.map(s => s.x);
+  const smartHint = xHits.length === 0 ? parseSmartOemHint(clean) : null;
+
   const uMatches = [];
   Object.keys(unsealDatabase).forEach(b => {
     unsealDatabase[b].forEach((m, idx) => {
@@ -10552,25 +10823,60 @@ function decodeVinOrOem(raw) {
     });
   }
 
-  if (xHits.length === 0 && uMatches.length === 0 && pMatches.length === 0 && rMatches.length === 0 && usaMatches.length === 0 && lensMatches.length === 0 && retMatches.length === 0) {
+  if (xHits.length === 0 && !smartHint && uMatches.length === 0 && pMatches.length === 0 && rMatches.length === 0 && usaMatches.length === 0 && lensMatches.length === 0 && retMatches.length === 0) {
     out.innerHTML = `
       <div class="alert warn" style="margin:0;">
-        Brak bezpośredniego trafienia offline dla <code>${txt}</code> (wpisz np. <code>Q5 Audi</code>, <code>A4</code>, <code>W205</code>, <code>8K0941</code>, <code>63117</code>, <code>26010</code>, <code>A166</code> albo 17-zn. VIN).
+        Brak bezpośredniego trafienia offline dla <code>${txt}</code> — użyj szybkich przycisków Google / Allegro / RealOEM / 7zap poniżej albo wpisz dodatkowo markę auta (np. <code>8K0941043</code>, <code>63117271906</code>, <code>4M0907397</code>, <code>A205906</code>, <code>5DV009</code>, <code>1307329</code>).
         ${onlineSearchBar}
       </div>`;
     return;
   }
 
-  const xHtml = xHits.slice(0, 3).map(x => `
-    <div style="background:rgba(30,41,59,0.7); border:1px solid #3b82f6; border-radius:8px; padding:8px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-      <strong style="color:#93c5fd; flex:1 1 100%;">${x.label}</strong>
-      <button class="btn secondary" onclick="jumpToUnsealMatch('${unsealDatabase[x.brand] ? x.brand : 'Skoda / Seat / Dacia'}', 0)">Rozklejanie / Awarie &rarr;</button>
-      <button class="btn secondary" onclick="jumpToRemovalByQuery('${x.brand === 'Pojazdy Ciężarowe (TIR 24V)' ? x.pinQuery : x.brand}')">Demontaż z auta + Klucze &rarr;</button>
-    </div>`).join('');
-  const pHtml = pMatches.slice(0, 8).map(h =>
-    `<button class="btn secondary" style="text-align:left;" onclick="jumpToPinoutMatch('${h.brand}', ${h.idx})"><strong>[Pinout / Lampa]</strong> ${h.name}</button>`
+  const findPinIdx = (brand, q) => {
+    const bk = resolveDbBrandKey(lampDatabase, brand);
+    if (!bk) return null;
+    const ql = (q || '').toLowerCase();
+    const idx = lampDatabase[bk].findIndex(x => x.name.toLowerCase().includes(ql));
+    return { brand: bk, idx: idx >= 0 ? idx : 0 };
+  };
+  const findUnsealIdx = (brand, q) => {
+    const hits = getFilteredUnsealFlatList(q || brand);
+    if (hits && hits.length > 0) return { brand: hits[0].brand, idx: hits[0].idx };
+    const bk = resolveDbBrandKey(unsealDatabase, brand);
+    return bk ? { brand: bk, idx: 0 } : null;
+  };
+
+  const xHtml = xHits.slice(0, 2).map(x => {
+    const pTarget = findPinIdx(x.brand, x.pinQuery);
+    const uTarget = findUnsealIdx(x.brand, x.unsealQuery);
+    const sideHint = (/^\d{6,11}$/.test(clean) || /^[0-9A-Z]{3}941\d{3}/.test(clean))
+      ? ((parseInt((clean.match(/(\d)[A-Z]{0,2}$/) || ['','0'])[1], 10) % 2 === 1) ? ' &bull; Strona: prawdopodobnie Lewa (nieparzysty nr)' : ' &bull; Strona: prawdopodobnie Prawa (parzysty nr)')
+      : '';
+    return `
+      <div style="background:rgba(15,23,42,0.88); border:1px solid #38bdf8; border-radius:10px; padding:10px;">
+        <div style="font-size:13.5px; color:#7dd3fc; font-weight:800; margin-bottom:4px;">&#128270; Z jakiego auta: ${x.modelHint}${sideHint}</div>
+        <div style="font-size:12.5px; color:#f8fafc; margin-bottom:5px;"><strong>Co to za część:</strong> ${x.partType}</div>
+        <div style="font-size:12.5px; color:#cbd5e1; line-height:1.45; margin-bottom:8px;"><strong>Co możesz z tym zrobić w warsztacie:</strong> ${x.whatCanDo}</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          ${pTarget ? `<button class="btn" style="padding:6px 10px; font-size:12px; background:#0284c7;" onclick="jumpToPinoutMatch('${pTarget.brand}', ${pTarget.idx})">&#128268; Pinout + Wiązka Wewnętrzna &rarr;</button>` : ''}
+          ${uTarget ? `<button class="btn secondary" style="padding:6px 10px; font-size:12px;" onclick="jumpToUnsealMatch('${uTarget.brand}', ${uTarget.idx})">&#128293; Rozklejanie / Awarie &rarr;</button>` : ''}
+          <button class="btn secondary" style="padding:6px 10px; font-size:12px;" onclick="jumpToRemovalByQuery('${x.brand === 'Pojazdy Ciężarowe (TIR 24V)' ? x.pinQuery : x.brand}')">&#128295; Demontaż z auta &rarr;</button>
+          ${x.brand !== 'Pojazdy Ciężarowe (TIR 24V)' ? `<button class="btn secondary" style="padding:6px 10px; font-size:12px; border-color:#38bdf8;" onclick="jumpToCar360Brand('${x.brand}')">&#128663; Otwórz w Wyszukiwarce 360° (${x.brand}) &rarr;</button>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+
+  const smartHtml = smartHint ? `
+    <div style="background:rgba(15,23,42,0.88); border:1px solid #fbbf24; border-radius:10px; padding:10px;">
+      <div style="font-size:13px; color:#fbbf24; font-weight:800; margin-bottom:4px;">&#129513; Rozpoznany format numeru: ${smartHint.title}</div>
+      ${smartHint.side ? `<div style="font-size:12px; color:#86efac; margin-bottom:4px;"><strong>Strona:</strong> ${smartHint.side}</div>` : ''}
+      <div style="font-size:12.5px; color:#cbd5e1; line-height:1.45;">${smartHint.info}</div>
+    </div>` : '';
+
+  const pHtml = pMatches.slice(0, 6).map(h =>
+    `<button class="btn secondary" style="text-align:left;" onclick="jumpToPinoutMatch('${h.brand}', ${h.idx})"><strong>[Pinout + Wiązka Wewnętrzna]</strong> ${h.name}</button>`
   ).join('');
-  const uHtml = uMatches.slice(0, 8).map(h =>
+  const uHtml = uMatches.slice(0, 6).map(h =>
     `<button class="btn secondary" style="text-align:left;" onclick="jumpToUnsealMatch('${h.brand}', ${h.idx})"><strong>[Rozklejanie / Przesłony / Awarie]</strong> ${h.m.name} (OEM: <code>${h.m.oem}</code>)</button>`
   ).join('');
   const lensHtml = lensMatches.slice(0, 4).map(h =>
@@ -10588,9 +10894,9 @@ function decodeVinOrOem(raw) {
 
   out.innerHTML = `
     <div class="alert ok" style="margin:0;">
-      <strong>Dostępne lampy i procedury dla „${txt}” (Pinouty: ${pMatches.length}, Rozklejanie: ${uMatches.length}, Klosze OEM: ${lensMatches.length}, Retrofity: ${retMatches.length}, Demontaż: ${rMatches.length}):</strong>
-      <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
-        ${xHtml}${pHtml}${uHtml}${lensHtml}${retHtml}${rHtml}${usaHtml}
+      <strong>Rozpoznano numer / zapytanie „${txt}” (Karty OEM: ${xHits.length + (smartHint ? 1 : 0)}, Pinouty/Wiązki: ${pMatches.length}, Rozklejanie: ${uMatches.length}, Klosze: ${lensMatches.length}, Retrofity: ${retMatches.length}):</strong>
+      <div style="display:flex; flex-direction:column; gap:7px; margin-top:8px;">
+        ${xHtml}${smartHtml}${pHtml}${uHtml}${lensHtml}${retHtml}${rHtml}${usaHtml}
       </div>
       ${onlineSearchBar}
     </div>`;
@@ -13715,8 +14021,8 @@ function renderCar360Dashboard() {
   const cards = [
     card('1. &#128297; Demontaż zderzaka i lampy', '#eab308',
       `<strong>Zderzak:</strong> ${rem.bumper}`, 'demontaz', null, brand, idx),
-    pinMatch ? card('2. &#128268; Pinouty, Wiązki &amp; Zasilanie', '#38bdf8',
-      `<strong>${pinMatch.item.name.split('–')[0].trim()}</strong><br>Napięcie: ${pinMatch.item.voltage}`, 'pinouty', pinMatch) : '',
+    pinMatch ? card('2. &#128268; Pinouty + Wiązka Wewnętrzna', '#38bdf8',
+      `<strong>${pinMatch.item.name.split('–')[0].trim()}</strong><br>Napięcie: ${pinMatch.item.voltage} &bull; Schemat wtyczki 3D + wiązka w środku lampy (kolory, przekroje mm&sup2;, usterki izolacji)`, 'pinouty', pinMatch) : '',
     unsMatch ? card('3. &#128295; Klosz, Klej &amp; Otwieranie', '#f59e0b',
       `<strong>Klej:</strong> ${unsMatch.item.sealant}<br><strong>Tyłem:</strong> ${unsMatch.item.rearAccess}`, 'klosze', unsMatch) : '',
     aimMatch ? card('4. &#9878; Śruby Regulacji &amp; Kalibracja', '#4ade80',

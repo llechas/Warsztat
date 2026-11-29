@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bejauto-oczy-v21';
+const CACHE_NAME = 'bejauto-oczy-v22';
 const PRECACHE_URLS = [
   './',
   './index.html',

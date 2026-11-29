@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bejauto-oczy-v23';
+const CACHE_NAME = 'bejauto-oczy-v24';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -42,7 +42,29 @@ const PRECACHE_URLS = [
   './img/mod_afs_tms_3d.png',
   './img/mod_drl_motor_3d.png',
   './img/mod_hid_ballast_3d.png',
-  './img/mod_led_matrix_3d.png'
+  './img/mod_led_matrix_3d.png',
+  './img/foto_audi_a4_b8.jpg',
+  './img/foto_audi_a6_c7.jpg',
+  './img/foto_audi_a6_c8.jpg',
+  './img/foto_audi_q7_4m.jpg',
+  './img/foto_vw_passat_b8.jpg',
+  './img/foto_vw_passat_b7.jpg',
+  './img/foto_vw_tiguan.jpg',
+  './img/foto_vw_touareg.jpg',
+  './img/foto_bmw_f30.jpg',
+  './img/foto_bmw_x5.jpg',
+  './img/foto_bmw_f20.jpg',
+  './img/foto_mb_w205.jpg',
+  './img/foto_mb_w204.jpg',
+  './img/foto_skoda_superb3.jpg',
+  './img/foto_toyota_rav4.jpg',
+  './img/foto_audi_a6_c6.jpg',
+  './img/foto_audi_a3_8v.jpg',
+  './img/foto_peugeot_3008.jpg',
+  './img/foto_peugeot_308.jpg',
+  './img/foto_seat_leon3.jpg',
+  './img/foto_tesla_model3.jpg',
+  './img/foto_bmw_x3.jpg'
 ];
 
 self.addEventListener('install', event => {

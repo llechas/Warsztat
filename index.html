@@ -14694,7 +14694,7 @@ async function checkAppAccessAndExpiry(overrideToday) {
   }
 
   if (st && st.active === false) {
-    _showExpiryLockScreen('Dostęp do aplikacji został wstrzymany', st.notice || 'Właściciel tymczasowo wyłączył tę wersję aplikacji. Kliknij poniżej po wznowieniu dostępu.', false);
+    _showExpiryLockScreen(st.title || 'Prace techniczne', st.notice || 'Trwają prace techniczne. Kliknij poniżej po wznowieniu dostępu.', false);
     return false;
   }
   if (st && st.requireCode && !savedUnlock) {

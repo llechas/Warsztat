@@ -1,8 +1,9 @@
 {
-  "active": true,
+  "active": false,
+  "title": "Prace techniczne",
   "validUntil": "2026-12-31",
   "requireCode": false,
-  "notice": "Wersja rozwojowa Pomocnik by AutoOczy aktywna do 31.12.2026.",
+  "notice": "Trwają prace techniczne i aktualizacja aplikacji Pomocnik by AutoOczy. Prosimy spróbować ponownie później.",
   "codes": [
     {
       "label": "Kod miesięczny Styczeń 2027",
